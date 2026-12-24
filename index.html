@@ -6,9 +6,36 @@
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>PromptLab Vault Pro — مختبر وخزنة البرومبتات</title>
+  <title>PromptLab Vault — ستة أنماط واجهة</title>
   <style>
-    :root {
+    /* ========== الثيمات الستة ========== */
+    body[data-theme="spotlight"] {
+      --bg: #0c0d10;
+      --surface: #16181d;
+      --surface-elevated: #22252d;
+      --surface-input: #101216;
+      --border: #2b2f3a;
+      --border-focus: #f59e0b;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #8b93a7;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-text: #1a1200;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.15);
+      --radius: 16px;
+      --card-shadow: 0 8px 24px rgba(0,0,0,.35);
+      --body-pattern: none;
+    }
+
+    body[data-theme="arena"] {
       --bg: #0b1120;
       --surface: #131c31;
       --surface-elevated: #1c2842;
@@ -19,42 +46,143 @@
       --text-secondary: #cbd5e1;
       --muted: #8b9bb4;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --accent-dark: #0284c7;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-text: #082f49;
       --success: #10b981;
       --success-soft: rgba(16, 185, 129, 0.14);
       --warning: #f59e0b;
       --warning-soft: rgba(245, 158, 11, 0.14);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.14);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.15);
       --purple: #a78bfa;
       --purple-soft: rgba(167, 139, 250, 0.14);
       --radius: 14px;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --card-shadow: 0 10px 30px rgba(0,0,0,.35);
+      --body-pattern: none;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+    body[data-theme="swiss"] {
+      --bg: #f3f0e8;
+      --surface: #ffffff;
+      --surface-elevated: #ebe6da;
+      --surface-input: #f8f6f0;
+      --border: #d6cfc0;
+      --border-focus: #ea580c;
+      --text: #18181b;
+      --text-secondary: #3f3f46;
+      --muted: #6b6b76;
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.12);
+      --accent-text: #ffffff;
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.12);
+      --radius: 18px;
+      --card-shadow: 0 6px 0 rgba(24,24,27,.08);
+      --body-pattern: none;
     }
+
+    body[data-theme="timeline"] {
+      --bg: #06120e;
+      --surface: #0d1f19;
+      --surface-elevated: #142d25;
+      --surface-input: #081712;
+      --border: #1e4036;
+      --border-focus: #10b981;
+      --text: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --muted: #6ee7b7;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-text: #022c22;
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --purple: #5eead4;
+      --purple-soft: rgba(94, 234, 212, 0.15);
+      --radius: 16px;
+      --card-shadow: 0 8px 26px rgba(0,0,0,.45);
+      --body-pattern: radial-gradient(rgba(52, 211, 153, 0.18) 1px, transparent 1px);
+    }
+
+    body[data-theme="zen"] {
+      --bg: #090a0f;
+      --surface: #11131c;
+      --surface-elevated: #191d2b;
+      --surface-input: #0b0d14;
+      --border: #202538;
+      --border-focus: #818cf8;
+      --text: #f4f4f6;
+      --text-secondary: #c7c9d9;
+      --muted: #7c8199;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.18);
+      --accent-text: #ffffff;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --purple: #818cf8;
+      --purple-soft: rgba(129, 140, 248, 0.18);
+      --radius: 18px;
+      --card-shadow: none;
+      --body-pattern: none;
+    }
+
+    body[data-theme="lab"] {
+      --bg: #0a1020;
+      --surface: #111b33;
+      --surface-elevated: #182645;
+      --surface-input: #070d1c;
+      --border: #24355c;
+      --border-focus: #22d3ee;
+      --text: #f0f9ff;
+      --text-secondary: #bae6fd;
+      --muted: #7da2c4;
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, 0.15);
+      --accent-text: #083344;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.15);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.16);
+      --radius: 12px;
+      --card-shadow: 0 8px 24px rgba(0,0,0,.4);
+      --body-pattern: none;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Arial, sans-serif;
       background-color: var(--bg);
+      background-image: var(--body-pattern);
+      background-size: 18px 18px;
       color: var(--text);
       line-height: 1.55;
       padding-bottom: 92px;
       overflow-x: hidden;
+      transition: background-color .2s, color .2s;
     }
 
-    /* Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(11, 17, 32, 0.92);
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -62,483 +190,309 @@
     }
 
     .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand { display: flex; align-items: center; gap: 8px; }
 
     .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      display: grid;
-      place-items: center;
-      color: #082f49;
-      font-weight: 900;
-      font-size: 0.95rem;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      display: grid; place-items: center;
+      color: var(--accent-text); font-weight: 900; font-size: 0.9rem;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
+    .brand h1 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+    .brand span { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 500; }
 
-    .brand span {
-      display: block;
-      font-size: 0.7rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .header-actions { display: flex; gap: 6px; }
 
-    .header-actions {
-      display: flex;
-      gap: 6px;
-    }
-
-    /* Buttons */
     button {
-      font-family: inherit;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      transition: transform 0.08s ease, opacity 0.15s ease, background-color 0.15s ease;
+      font-family: inherit; border: none; border-radius: 10px;
+      padding: 8px 12px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; gap: 5px;
+      transition: transform .08s ease, opacity .15s ease;
     }
+    button:active { transform: scale(.95); }
 
-    button:active { transform: scale(0.95); }
-
-    .btn-primary { background: var(--accent); color: #082f49; }
+    .btn-primary { background: var(--accent); color: var(--accent-text); }
     .btn-secondary { background: var(--surface-elevated); color: var(--text); border: 1px solid var(--border); }
-    .btn-success { background: var(--success-soft); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .btn-warning { background: var(--warning-soft); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-    .btn-purple { background: var(--purple-soft); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.35); }
-    .btn-danger { background: var(--danger-soft); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .btn-success { background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 40%, transparent); }
+    .btn-warning { background: var(--warning-soft); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent); }
+    .btn-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid color-mix(in srgb, var(--purple) 40%, transparent); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent); }
     .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; }
-    .btn-icon { width: 34px; height: 34px; padding: 0; }
+    .btn-block { width: 100%; }
 
-    /* Search & Filter */
-    .search-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
+    .search-row { display: flex; gap: 8px; margin-bottom: 8px; }
 
     input, select, textarea {
-      width: 100%;
-      font-family: inherit;
-      background: var(--surface-input);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.15s ease;
+      width: 100%; font-family: inherit;
+      background: var(--surface-input); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 0.9rem; outline: none;
     }
+    input:focus, select:focus, textarea:focus { border-color: var(--border-focus); }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--border-focus);
-    }
-
-    .chip-bar {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
+    .chip-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .chip-bar::-webkit-scrollbar { display: none; }
 
     .chip {
-      white-space: nowrap;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      cursor: pointer;
+      white-space: nowrap; padding: 5px 11px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 700;
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); cursor: pointer;
     }
-
     .chip.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: rgba(56, 189, 248, 0.5);
+      background: var(--accent-soft); color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
     }
 
-    /* Main Container */
-    main {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 14px 16px;
-    }
+    /* شريط الإجراءات السريع لنمط Spotlight */
+    .spotlight-bar { display: none; gap: 6px; overflow-x: auto; margin-top: 8px; padding-bottom: 2px; }
+    body[data-theme="spotlight"] .spotlight-bar { display: flex; }
 
-    /* View Tabs (Bottom Nav for Mobile Ergonomics) */
+    .spot-btn {
+      white-space: nowrap; padding: 7px 13px; border-radius: 10px;
+      background: var(--surface-elevated); color: var(--text);
+      border: 1px solid var(--border); font-size: 0.78rem;
+    }
+    .spot-btn.hot { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+    main { max-width: 780px; margin: 0 auto; padding: 14px 16px; }
+
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      background: rgba(11, 17, 32, 0.95);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg) 95%, transparent);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
+      display: flex; justify-content: space-around;
       padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
     }
 
     .nav-item {
-      background: transparent;
-      color: var(--muted);
-      flex-direction: column;
-      gap: 2px;
-      font-size: 0.7rem;
-      padding: 6px 14px;
-      border-radius: 10px;
+      background: transparent; color: var(--muted);
+      flex-direction: column; gap: 2px; font-size: 0.7rem;
+      padding: 6px 14px; border-radius: 12px;
     }
-
-    .nav-item.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
+    .nav-item.active { color: var(--accent); background: var(--accent-soft); }
     .nav-item span.icon { font-size: 1.05rem; }
 
-    /* Stats Bar */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
 
     .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      text-align: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; text-align: center;
     }
+    .stat-box .val { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .stat-box .lbl { font-size: 0.7rem; color: var(--muted); }
 
-    .stat-box .val {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .stat-box .lbl {
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    /* Cards */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
-      position: relative;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px;
+      margin-bottom: 12px; position: relative;
+      box-shadow: var(--card-shadow);
+    }
+
+    /* نمط السويسري: بطاقة بتبويبات متراكبة */
+    body[data-theme="swiss"] .card::before {
+      content: attr(data-cat);
+      position: absolute; top: -12px; right: 18px;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-bottom: none;
+      padding: 1px 12px; border-radius: 8px 8px 0 0;
+      font-size: 0.7rem; font-weight: 800;
     }
 
     .card.pinned {
-      border-color: rgba(245, 158, 11, 0.55);
-      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.15);
+      border-color: color-mix(in srgb, var(--warning) 60%, transparent);
     }
 
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .card-title-wrap { flex: 1; min-width: 0; }
+    .card-title { margin: 0; font-size: 0.98rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .card-sub { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
 
-    .card-title-wrap {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .card-sub {
-      font-size: 0.73rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .badges {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .badge {
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
+    .badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .badge { font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
     .badge-cat { background: var(--accent-soft); color: var(--accent); }
-    .badge-ver { background: var(--purple-soft); color: #c4b5fd; }
-    .badge-var { background: var(--warning-soft); color: #fcd34d; }
-    .badge-score { background: var(--success-soft); color: #6ee7b7; }
+    .badge-ver { background: var(--purple-soft); color: var(--purple); }
+    .badge-var { background: var(--warning-soft); color: var(--warning); }
+    .badge-score { background: var(--success-soft); color: var(--success); }
 
     .content-box {
-      background: var(--surface-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      white-space: pre-wrap;
-      word-break: break-word;
-      max-height: 150px;
-      overflow-y: auto;
+      background: var(--surface-input); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; font-size: 0.85rem;
+      color: var(--text-secondary); white-space: pre-wrap;
+      word-break: break-word; max-height: 150px; overflow-y: auto;
       margin-bottom: 10px;
     }
 
     .var-highlight {
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.14);
-      padding: 1px 4px;
-      border-radius: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 1px 4px; border-radius: 4px;
+      font-family: ui-monospace, Menlo, monospace; font-size: 0.82rem;
+      font-weight: 700;
     }
 
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-
-    .tag {
-      font-size: 0.72rem;
-      color: var(--muted);
-      background: rgba(139, 155, 180, 0.12);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .tag { font-size: 0.72rem; color: var(--muted); background: var(--surface-elevated); padding: 2px 8px; border-radius: 6px; }
 
     .card-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding-top: 8px;
-      border-top: 1px solid rgba(40, 53, 82, 0.65);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 6px; flex-wrap: wrap; padding-top: 8px;
+      border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
     }
 
-    .action-group {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
+    .action-group { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    /* زر نسخ عريض لنمط Spotlight */
+    body[data-theme="spotlight"] .card-actions {
+      flex-direction: column; align-items: stretch;
+    }
+    body[data-theme="spotlight"] .card-actions .action-group:first-child {
+      width: 100%;
+    }
+    body[data-theme="spotlight"] .card-actions .action-group:first-child .btn-success {
+      flex: 1; padding: 10px; font-size: 0.88rem;
+      background: var(--accent); color: var(--accent-text); border-color: var(--accent);
     }
 
-    /* Secret Warning */
     .secret-alert {
-      background: var(--danger-soft);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.8rem;
-      margin-bottom: 10px;
-      display: none;
+      background: var(--danger-soft); border: 1px solid color-mix(in srgb, var(--danger) 50%, transparent);
+      color: var(--danger); border-radius: 10px; padding: 9px 12px;
+      font-size: 0.8rem; margin-bottom: 10px; display: none;
     }
     .secret-alert.show { display: block; }
 
-    /* Diff Viewer */
     .diff-container {
-      background: var(--surface-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      line-height: 1.6;
-      max-height: 260px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
+      background: var(--surface-input); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px;
+      font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem;
+      line-height: 1.6; max-height: 260px; overflow-y: auto;
+      white-space: pre-wrap; word-break: break-word;
     }
-
-    .diff-add { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; display: block; padding: 0 4px; border-radius: 3px; }
-    .diff-del { background: rgba(239, 68, 68, 0.18); color: #fca5a5; display: block; padding: 0 4px; border-radius: 3px; text-decoration: line-through; }
+    .diff-add { background: var(--success-soft); color: var(--success); display: block; padding: 0 4px; border-radius: 3px; }
+    .diff-del { background: var(--danger-soft); color: var(--danger); display: block; padding: 0 4px; border-radius: 3px; text-decoration: line-through; }
     .diff-same { color: var(--muted); display: block; padding: 0 4px; }
 
-    /* Modal / Bottom Sheet */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 7, 18, 0.78);
-      z-index: 60;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
+      position: fixed; inset: 0; background: rgba(3, 7, 18, 0.78);
+      z-index: 60; display: none; align-items: flex-end; justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
 
     .modal {
-      background: var(--surface);
-      width: 100%;
-      max-width: 780px;
-      max-height: 92vh;
-      overflow-y: auto;
-      border-top-left-radius: 20px;
-      border-top-right-radius: 20px;
+      background: var(--surface); width: 100%; max-width: 780px;
+      max-height: 92vh; overflow-y: auto;
+      border-top-left-radius: 22px; border-top-right-radius: 22px;
       padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
       border-top: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      box-shadow: 0 -10px 40px rgba(0,0,0,.4);
     }
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .modal-header h2 {
-      margin: 0;
-      font-size: 1.08rem;
-    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-header h2 { margin: 0; font-size: 1.08rem; }
 
     .form-group { margin-bottom: 12px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; font-weight: 700; }
+    textarea { min-height: 135px; resize: vertical; line-height: 1.5; }
 
-    label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-
-    textarea {
-      min-height: 135px;
-      resize: vertical;
-      line-height: 1.5;
-    }
-
-    /* Version Item */
     .version-item {
-      background: var(--surface-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
+      background: var(--surface-input); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
     }
+    .version-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.78rem; }
 
-    .version-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      font-size: 0.78rem;
-    }
-
-    /* Empty State */
     .empty {
-      text-align: center;
-      padding: 42px 20px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
+      text-align: center; padding: 42px 20px; color: var(--muted);
+      background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
     }
 
-    /* Toast */
     .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
+      position: fixed; top: 16px; left: 50%;
       transform: translateX(-50%) translateY(-10px);
-      background: var(--success);
-      color: #052e16;
-      font-weight: 700;
-      font-size: 0.84rem;
-      padding: 9px 18px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      z-index: 120;
-      box-shadow: var(--shadow);
+      background: var(--success); color: #fff; font-weight: 800; font-size: 0.84rem;
+      padding: 9px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
+      transition: opacity .2s, transform .2s; z-index: 120;
+      box-shadow: 0 10px 30px rgba(0,0,0,.4);
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.error { background: var(--danger); }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .toast.error {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    /* Panels */
     .view-panel { display: none; }
     .view-panel.active { display: block; }
 
     .setting-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+      box-shadow: var(--card-shadow);
+    }
+    .setting-card h3 { margin: 0 0 6px; font-size: 0.96rem; }
+    .setting-card p { margin: 0 0 12px; font-size: 0.82rem; color: var(--muted); }
+
+    /* ========== نمط A/B Arena ========== */
+    .arena-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .arena-col {
+      border-radius: 14px; padding: 12px; border: 1px solid var(--border);
+      background: var(--surface-input);
+    }
+    .arena-col.a { border-color: rgba(56,189,248,.6); background: rgba(56,189,248,.07); }
+    .arena-col.b { border-color: rgba(244,63,94,.6); background: rgba(244,63,94,.07); }
+    .arena-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 800; font-size: 0.85rem; }
+    .arena-body { font-size: 0.78rem; white-space: pre-wrap; color: var(--text-secondary); max-height: 240px; overflow-y: auto; margin-bottom: 10px; }
+
+    /* ========== نمط Node Timeline ========== */
+    .timeline-wrap { position: relative; padding-right: 26px; margin-bottom: 14px; }
+    .timeline-wrap::before {
+      content: ''; position: absolute; right: 9px; top: 6px; bottom: 6px;
+      width: 2px; background: var(--border);
+    }
+    .timeline-node {
+      position: relative; margin-bottom: 14px;
+    }
+    .timeline-node::before {
+      content: ''; position: absolute; right: -22px; top: 4px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .timeline-label {
+      font-size: 0.78rem; font-weight: 800; color: var(--accent);
+      margin-bottom: 3px;
     }
 
-    .setting-card h3 {
-      margin: 0 0 6px;
-      font-size: 0.96rem;
+    /* ========== شاشة Zen ========== */
+    .zen-box {
+      background: var(--surface-input); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px; font-size: 0.95rem;
+      line-height: 1.7; white-space: pre-wrap; margin-bottom: 14px;
     }
+    .zen-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); margin-bottom: 10px; }
 
-    .setting-card p {
-      margin: 0 0 12px;
-      font-size: 0.82rem;
-      color: var(--muted);
+    /* ========== محدد الثيمات ========== */
+    .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .theme-card {
+      background: var(--surface-input); border: 2px solid var(--border);
+      border-radius: 14px; padding: 12px; cursor: pointer; text-align: right;
     }
+    .theme-card.active { border-color: var(--accent); }
+    .theme-swatch { display: flex; gap: 5px; margin-bottom: 8px; }
+    .theme-swatch span { width: 16px; height: 16px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255,255,255,.2); }
+    .theme-name { font-weight: 800; font-size: 0.84rem; margin-bottom: 2px; }
+    .theme-desc { font-size: 0.7rem; color: var(--muted); }
 
-    .btn-block { width: 100%; }
+    /* ========== مساحة العمل Lab ========== */
+    .lab-workspace-box {
+      background: var(--surface-input); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-bottom: 12px;
+    }
   </style>
 </head>
-<body>
+<body data-theme="spotlight">
 
 <header>
   <div class="header-row">
@@ -550,21 +504,22 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="btn-secondary btn-sm" onclick="openCompareModal()">مقارنة A/B</button>
+      <button class="btn-secondary btn-sm" onclick="openThemeModal()">🎨 نمط</button>
       <button class="btn-primary btn-sm" onclick="openEditorModal()">+ جديد</button>
     </div>
   </div>
 
   <div id="vaultControls">
     <div class="search-row">
-      <input type="text" id="searchInput" placeholder="ابحث بالعنوان، المحتوى، النموذج، أو الوسم..." oninput="renderVault()" />
-      <select id="sortSelect" onchange="renderVault()" style="width: 118px;">
+      <input type="text" id="searchInput" placeholder="ابحث بالعنوان، المحتوى، النموذج..." oninput="renderVault()" />
+      <select id="sortSelect" onchange="renderVault()" style="width: 112px;">
         <option value="updated">الأحدث</option>
         <option value="title">الأبجدي</option>
         <option value="score">الأعلى تقييماً</option>
         <option value="versions">الأكثر نسخاً</option>
       </select>
     </div>
+
     <div class="chip-bar" id="categoryChips">
       <button class="chip active" data-cat="all" onclick="setCategory('all')">الكل</button>
       <button class="chip" data-cat="pinned" onclick="setCategory('pinned')">المثبّت</button>
@@ -573,6 +528,16 @@
       <button class="chip" data-cat="برمجة" onclick="setCategory('برمجة')">برمجة</button>
       <button class="chip" data-cat="إبداعي" onclick="setCategory('إبداعي')">إبداعي</button>
       <button class="chip" data-cat="نظام" onclick="setCategory('نظام')">تعليمات نظام</button>
+    </div>
+
+    <!-- شريط الإجراءات السريع لنمط Spotlight 01 -->
+    <div class="spotlight-bar">
+      <button class="spot-btn hot" onclick="setCategory('all')">الكل</button>
+      <button class="spot-btn" onclick="setCategory('عمل')">تنفيذي</button>
+      <button class="spot-btn" onclick="setCategory('تقييم نماذج')">تقييم</button>
+      <button class="spot-btn" onclick="setCategory('برمجة')">مبرمج</button>
+      <button class="spot-btn" onclick="setCategory('إبداعي')">مبدع</button>
+      <button class="spot-btn" onclick="openCompareModal()">مقارنة A/B</button>
     </div>
   </div>
 </header>
@@ -597,34 +562,58 @@
     <div id="promptList"></div>
   </section>
 
-  <!-- VIEW 2: COMPARE / PLAYGROUND -->
+  <!-- VIEW 2: LAB WORKSPACE (نمط 06) -->
   <section id="view-lab" class="view-panel">
     <div class="setting-card">
-      <h3>مختبر المتغيرات والتجربة السريعة</h3>
-      <p>اختر قالباً يحتوي على متغيرات بصيغة <span class="var-highlight">{{اسم_المتغير}}</span> لتعبئته ونسخ النسخة النهائية فوراً.</p>
+      <h3>مختبر التجربة والاختيار — Lab Workspace</h3>
+      <p>اختر قالباً يحتوي على متغيرات بصيغة <span class="var-highlight">{{اسم_المتغير}}</span> واملأ الحقول لتوليد النسخة النهائية.</p>
+
       <div class="form-group">
-        <label>اختر القالب</label>
+        <label>القالب</label>
         <select id="labPromptSelect" onchange="loadLabPrompt()"></select>
       </div>
-      <div id="labVariablesContainer"></div>
+
+      <div class="lab-workspace-box">
+        <div class="form-row">
+          <div class="form-group">
+            <label>الجمهور</label>
+            <input type="text" id="labAudience" placeholder="مدراء، مهندسون..." oninput="updateLabOutput()" />
+          </div>
+          <div class="form-group">
+            <label>النبرة</label>
+            <select id="labTone" onchange="updateLabOutput()">
+              <option value="">تلقائي</option>
+              <option value="رسمية ومباشرة">رسمية ومباشرة</option>
+              <option value="احترافية مختصرة">احترافية مختصرة</option>
+              <option value="ودّية وواضحة">ودّية وواضحة</option>
+            </select>
+          </div>
+        </div>
+        <div id="labVariablesContainer"></div>
+      </div>
+
       <div class="form-group">
         <label>الناتج الجاهز للنسخ</label>
         <textarea id="labOutput" readonly style="min-height: 150px;"></textarea>
       </div>
-      <div class="action-group">
-        <button class="btn-success btn-block" onclick="copyText(document.getElementById('labOutput').value, 'تم نسخ النص النهائي')">نسخ الناتج النهائي</button>
-      </div>
+      <button class="btn-success btn-block" onclick="copyText(document.getElementById('labOutput').value, 'تم نسخ النص النهائي')">نسخ الناتج النهائي</button>
     </div>
   </section>
 
   <!-- VIEW 3: SETTINGS & BACKUP -->
   <section id="view-settings" class="view-panel">
     <div class="setting-card">
+      <h3>🎨 نمط الواجهة (Theme)</h3>
+      <p>بدّل بين الأنماط الستة المستوحاة من لوحة UI Exploration.</p>
+      <div class="theme-grid" id="settingsThemeGrid"></div>
+    </div>
+
+    <div class="setting-card">
       <h3>النسخ الاحتياطي والتشفير (AES-GCM)</h3>
-      <p>صدّر جميع قوالبك مع سجل إصداراتها الكامل كملف JSON عادي أو مشفّر بكلمة مرور (لا تُرسل أي بيانات لخادم خارجي).</p>
+      <p>صدّر جميع قوالبك مع سجل إصداراتها الكامل كملف JSON عادي أو مشفّر بكلمة مرور.</p>
       <div class="form-group">
         <label>كلمة مرور التشفير / فك التشفير (اختيارية)</label>
-        <input type="password" id="backupPassword" placeholder="اتركها فارغة للتصدير العادي JSON" />
+        <input type="password" id="backupPassword" placeholder="اتركها فارغة لتصدير JSON عادي" />
       </div>
       <div class="form-row">
         <button class="btn-primary" onclick="exportBackup()">تصدير النسخة</button>
@@ -635,7 +624,7 @@
 
     <div class="setting-card">
       <h3>إدارة البيانات المحلية</h3>
-      <p>التطبيق يعتمد على قاعدة بيانات المتصفح <strong>IndexedDB</strong> وهي أكثر استقراراً وسعة بكثير من localStorage.</p>
+      <p>التطبيق يعتمد على <strong>IndexedDB</strong> داخل المتصفح.</p>
       <div class="form-row">
         <button class="btn-warning" onclick="seedSamples()">استعادة نماذج البداية</button>
         <button class="btn-danger" onclick="clearAllData()">مسح جميع البيانات</button>
@@ -644,21 +633,47 @@
   </section>
 </main>
 
-<!-- Bottom Navigation -->
 <nav class="bottom-nav">
   <button class="nav-item active" data-view="vault" onclick="switchView('vault')">
-    <span class="icon">▣</span>
-    <span>الخزنة</span>
+    <span class="icon">▣</span><span>الخزنة</span>
   </button>
   <button class="nav-item" data-view="lab" onclick="switchView('lab')">
-    <span class="icon">◈</span>
-    <span>المختبر</span>
+    <span class="icon">◈</span><span>المختبر</span>
   </button>
   <button class="nav-item" data-view="settings" onclick="switchView('settings')">
-    <span class="icon">⚙</span>
-    <span>النسخ والأمان</span>
+    <span class="icon">⚙</span><span>النسخ والأمان</span>
   </button>
 </nav>
+
+<!-- Theme Modal -->
+<div class="modal-backdrop" id="themeModal" onclick="if(event.target===this) closeModal('themeModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>🎨 اختر نمط الواجهة</h2>
+      <button class="btn-secondary btn-sm" onclick="closeModal('themeModal')">إغلاق</button>
+    </div>
+    <div class="theme-grid" id="themeGrid"></div>
+    <p style="font-size:0.78rem; color:var(--muted);">التغيير يُحفظ فوراً ويُطبق على كل الشاشات.</p>
+  </div>
+</div>
+
+<!-- Zen Focus Modal (نمط 05) -->
+<div class="modal-backdrop" id="zenModal" onclick="if(event.target===this) closeModal('zenModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="zenTitle">تركيز — Zen Cockpit</h2>
+      <button class="btn-secondary btn-sm" onclick="closeModal('zenModal')">إغلاق</button>
+    </div>
+    <div class="zen-meta">
+      <span id="zenMetaLeft"></span>
+      <span id="zenMetaRight"></span>
+    </div>
+    <div class="zen-box" id="zenBox"></div>
+    <div class="action-group">
+      <button class="btn-success btn-block" id="zenCopyBtn">نسخ النص</button>
+    </div>
+  </div>
+</div>
 
 <!-- Editor Modal -->
 <div class="modal-backdrop" id="editorModal" onclick="if(event.target===this) closeModal('editorModal')">
@@ -667,18 +682,14 @@
       <h2 id="editorTitle">قالب جديد</h2>
       <button class="btn-secondary btn-sm" onclick="closeModal('editorModal')">إغلاق</button>
     </div>
-
     <input type="hidden" id="editId" />
-
     <div class="secret-alert" id="secretAlert">
-      تنبيه أمان: تم رصد نص يشبه مفتاح API أو رمز وصول داخل المحتوى. تجنّب حفظ المفاتيح السرية داخل القوالب.
+      تنبيه أمان: تم رصد نص يشبه مفتاح API. تجنّب حفظ المفاتيح السرية.
     </div>
-
     <div class="form-group">
       <label>العنوان</label>
-      <input type="text" id="editTitle" placeholder="مثال: مراجعة جودة مخرجات النموذج" />
+      <input type="text" id="editTitle" placeholder="مثال: ملخص تنفيذي للمشروع" />
     </div>
-
     <div class="form-row">
       <div class="form-group">
         <label>التصنيف</label>
@@ -692,13 +703,12 @@
       </div>
       <div class="form-group">
         <label>النموذج المستهدف</label>
-        <input type="text" id="editModel" placeholder="مثال: Gemini / GPT / Claude" />
+        <input type="text" id="editModel" placeholder="Gemini / GPT / Claude" />
       </div>
     </div>
-
     <div class="form-row">
       <div class="form-group">
-        <label>التقييم المعياري (1 إلى 5)</label>
+        <label>التقييم (1-5)</label>
         <select id="editScore">
           <option value="0">غير مقيّم</option>
           <option value="5">5 / 5 — ممتاز</option>
@@ -713,17 +723,14 @@
         <input type="text" id="editTags" placeholder="تلخيص, جودة, عربي" />
       </div>
     </div>
-
     <div class="form-group">
-      <label>نص البرومبت (استخدم {{متغير}} للحقول القابلة للتعبئة)</label>
+      <label>نص البرومبت (استخدم {{متغير}})</label>
       <textarea id="editContent" placeholder="اكتب النص هنا..." oninput="checkSecrets(this.value)"></textarea>
     </div>
-
     <div class="form-group">
-      <label>ملاحظة التغيير / التقييم</label>
+      <label>ملاحظة التغيير</label>
       <input type="text" id="editNotes" placeholder="سبب التعديل أو ملاحظات الاختبار..." />
     </div>
-
     <div class="form-row" style="margin-top: 14px;">
       <button class="btn-primary" onclick="savePrompt()">حفظ كإصدار جديد</button>
       <button class="btn-secondary" onclick="closeModal('editorModal')">إلغاء</button>
@@ -731,11 +738,11 @@
   </div>
 </div>
 
-<!-- Versions & Diff Modal -->
+<!-- History & Timeline Modal -->
 <div class="modal-backdrop" id="historyModal" onclick="if(event.target===this) closeModal('historyModal')">
   <div class="modal">
     <div class="modal-header">
-      <h2 id="historyTitle">سجل الإصدارات والمقارنة</h2>
+      <h2 id="historyTitle">سجل الإصدارات</h2>
       <button class="btn-secondary btn-sm" onclick="closeModal('historyModal')">إغلاق</button>
     </div>
     <div id="historyDiffArea" style="display:none; margin-bottom:14px;">
@@ -746,25 +753,28 @@
   </div>
 </div>
 
-<!-- A/B Compare Modal -->
+<!-- A/B Arena Modal -->
 <div class="modal-backdrop" id="compareModal" onclick="if(event.target===this) closeModal('compareModal')">
   <div class="modal">
     <div class="modal-header">
-      <h2>مقارنة قالبين (A / B Diff)</h2>
+      <h2>ساحة المقارنة A/B Arena</h2>
       <button class="btn-secondary btn-sm" onclick="closeModal('compareModal')">إغلاق</button>
     </div>
     <div class="form-row">
       <div class="form-group">
-        <label>القالب الأول (A)</label>
+        <label>الإصدار A (أزرق)</label>
         <select id="compareA" onchange="renderABDiff()"></select>
       </div>
       <div class="form-group">
-        <label>القالب الثاني (B)</label>
+        <label>الإصدار B (أحمر)</label>
         <select id="compareB" onchange="renderABDiff()"></select>
       </div>
     </div>
-    <label>الاختلافات السطرية بين A و B</label>
-    <div class="diff-container" id="abDiffBox">اختر قالبين للمقارنة...</div>
+    <div class="arena-grid" id="arenaGrid"></div>
+    <div style="margin-top:12px;">
+      <label>الفروقات السطرية</label>
+      <div class="diff-container" id="abDiffBox">اختر قالبين للمقارنة...</div>
+    </div>
   </div>
 </div>
 
@@ -778,21 +788,62 @@
   let allPrompts = [];
   let activeCategory = 'all';
 
-  /* ---------- IndexedDB Layer ---------- */
+  /* ========== الثيمات ========== */
+  const THEMES = [
+    { id: 'spotlight', name: '01 Spotlight', desc: 'داكن + برتقالي وشريط إجراءات', colors: ['#0c0d10', '#f59e0b', '#f8fafc'] },
+    { id: 'arena',     name: '02 A/B Arena', desc: 'داكن + أزرق/أحمر للمقارنة', colors: ['#0b1120', '#38bdf8', '#f43f5e'] },
+    { id: 'swiss',     name: '03 Swiss Studio', desc: 'فاتح كريمي بتبويبات متراكبة', colors: ['#f3f0e8', '#ea580c', '#18181b'] },
+    { id: 'timeline',  name: '04 Node Timeline', desc: 'زمردي منقّط وخط زمني', colors: ['#06120e', '#10b981', '#34d399'] },
+    { id: 'zen',       name: '05 Zen Cockpit', desc: 'هادئ جداً + تركيز بنفسجي', colors: ['#090a0f', '#6366f1', '#f4f4f6'] },
+    { id: 'lab',       name: '06 Lab Workspace', desc: 'سيان/بنفسجي للمختبر', colors: ['#0a1020', '#22d3ee', '#a855f7'] }
+  ];
+
+  function applyTheme(themeId, silent = false) {
+    const valid = THEMES.some(t => t.id === themeId) ? themeId : 'spotlight';
+    document.body.dataset.theme = valid;
+    try { localStorage.setItem('pl_theme', valid); } catch {}
+    renderThemeGrids();
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      const map = { spotlight:'#0c0d10', arena:'#0b1120', swiss:'#f3f0e8', timeline:'#06120e', zen:'#090a0f', lab:'#0a1020' };
+      meta.content = map[valid];
+    }
+    if (!silent) showToast('تم تغيير النمط');
+  }
+
+  function renderThemeGrids() {
+    const html = THEMES.map(t => `
+      <div class="theme-card ${document.body.dataset.theme === t.id ? 'active' : ''}" onclick="applyTheme('${t.id}'); closeModal('themeModal')">
+        <div class="theme-swatch">
+          ${t.colors.map(c => `<span style="background:${c}"></span>`).join('')}
+        </div>
+        <div class="theme-name">${t.name}</div>
+        <div class="theme-desc">${t.desc}</div>
+      </div>
+    `).join('');
+    const g1 = document.getElementById('themeGrid');
+    const g2 = document.getElementById('settingsThemeGrid');
+    if (g1) g1.innerHTML = html;
+    if (g2) g2.innerHTML = html;
+  }
+
+  function openThemeModal() {
+    renderThemeGrids();
+    document.getElementById('themeModal').classList.add('open');
+  }
+
+  /* ========== IndexedDB ========== */
   function openDB() {
     return new Promise((resolve, reject) => {
       const req = indexedDB.open(DB_NAME, DB_VERSION);
       req.onupgradeneeded = (e) => {
-        const database = e.target.result;
-        if (!database.objectStoreNames.contains(STORE_NAME)) {
-          database.createObjectStore(STORE_NAME, { keyPath: 'id' });
-        }
+        const d = e.target.result;
+        if (!d.objectStoreNames.contains(STORE_NAME)) d.createObjectStore(STORE_NAME, { keyPath: 'id' });
       };
       req.onsuccess = (e) => resolve(e.target.result);
       req.onerror = (e) => reject(e.target.error);
     });
   }
-
   function dbGetAll() {
     return new Promise((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, 'readonly');
@@ -801,7 +852,6 @@
       req.onerror = () => reject(req.error);
     });
   }
-
   function dbPut(item) {
     return new Promise((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, 'readwrite');
@@ -810,7 +860,6 @@
       req.onerror = () => reject(req.error);
     });
   }
-
   function dbDelete(id) {
     return new Promise((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, 'readwrite');
@@ -819,7 +868,6 @@
       req.onerror = () => reject(req.error);
     });
   }
-
   function dbClear() {
     return new Promise((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, 'readwrite');
@@ -829,7 +877,7 @@
     });
   }
 
-  /* ---------- Utilities ---------- */
+  /* ========== أدوات ========== */
   function showToast(msg, isError = false) {
     const el = document.getElementById('toast');
     el.textContent = msg;
@@ -839,14 +887,8 @@
   }
 
   function escapeHtml(str) {
-    return String(str ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+    return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-
-  /* يهرّب المعرّفات المُدرجة داخل سمات onclick="..." لمنع كسر السمة أو الحقن */
   function escAttr(str) {
     return escapeHtml(str).replace(/'/g, '&#39;');
   }
@@ -860,13 +902,12 @@
     return escapeHtml(text).replace(/\{\{\s*([^}]+?)\s*\}\}/g, '<span class="var-highlight">{{$1}}</span>');
   }
 
+  function wordCount(text) {
+    return String(text || '').trim().split(/\s+/).filter(Boolean).length;
+  }
+
   function checkSecrets(text) {
-    const patterns = [
-      /sk-[a-zA-Z0-9_-]{16,}/,
-      /AIza[0-9A-Za-z\-_]{20,}/,
-      /ghp_[a-zA-Z0-9]{20,}/,
-      /xox[baprs]-[a-zA-Z0-9-]{10,}/
-    ];
+    const patterns = [/sk-[a-zA-Z0-9_-]{16,}/, /AIza[0-9A-Za-z\-_]{20,}/, /ghp_[a-zA-Z0-9]{20,}/, /xox[baprs]-[a-zA-Z0-9-]{10,}/];
     const found = patterns.some(re => re.test(text));
     document.getElementById('secretAlert').classList.toggle('show', found);
     return found;
@@ -875,96 +916,58 @@
   function copyText(text, successMsg = 'تم النسخ') {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-    } else {
-      fallbackCopy(text, successMsg);
-    }
+    } else fallbackCopy(text, successMsg);
   }
-
   function fallbackCopy(text, msg) {
     const ta = document.createElement('textarea');
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    showToast(msg);
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta); showToast(msg);
   }
 
   function computeLineDiff(oldText, newText) {
-    const oldLines = String(oldText || '').split('\n');
-    const newLines = String(newText || '').split('\n');
-    const maxLen = Math.max(oldLines.length, newLines.length);
+    const a = String(oldText || '').split('\n');
+    const b = String(newText || '').split('\n');
+    const max = Math.max(a.length, b.length);
     const out = [];
-    for (let i = 0; i < maxLen; i++) {
-      const a = oldLines[i];
-      const b = newLines[i];
-      if (a === b) {
-        out.push(`<span class="diff-same">  ${escapeHtml(a ?? '')}</span>`);
-      } else {
-        if (a !== undefined) out.push(`<span class="diff-del">- ${escapeHtml(a)}</span>`);
-        if (b !== undefined) out.push(`<span class="diff-add">+ ${escapeHtml(b)}</span>`);
+    for (let i = 0; i < max; i++) {
+      if (a[i] === b[i]) out.push(`<span class="diff-same">  ${escapeHtml(a[i] ?? '')}</span>`);
+      else {
+        if (a[i] !== undefined) out.push(`<span class="diff-del">- ${escapeHtml(a[i])}</span>`);
+        if (b[i] !== undefined) out.push(`<span class="diff-add">+ ${escapeHtml(b[i])}</span>`);
       }
     }
     return out.join('');
   }
 
-  /* ---------- Sample Seeds ---------- */
+  /* ========== بيانات البداية ========== */
   function getDefaultSeeds() {
     const now = Date.now();
     return [
       {
-        id: 'seed-1',
-        title: 'ملخص تنفيذي قابل للتنفيذ',
-        category: 'عمل',
-        model: 'General LLM',
-        tags: ['تلخيص', 'اجتماعات', 'عربي'],
-        score: 5,
-        pinned: true,
-        updatedAt: now,
+        id: 'seed-1', title: 'ملخص تنفيذي للمشروع', category: 'عمل', model: 'General LLM',
+        tags: ['تنفيذي', 'تقارير'], score: 5, pinned: true, updatedAt: now,
         versions: [
-          {
-            version: 1,
-            content: 'لخّص النص التالي في 3 نقاط رئيسية واضحة.\n\nالنص:\n{{النص}}',
-            notes: 'النسخة الأولية',
-            createdAt: now - 86400000
-          },
-          {
-            version: 2,
-            content: 'لخّص النص التالي لجمهور {{الجمهور}} في:\n1. الفكرة المحورية في جملة واحدة.\n2. أهم 3 قرارات أو إجراءات مطلوبة.\n3. أي مخاطرة أو سؤال مفتوح.\n\nالنص:\n{{النص}}',
-            notes: 'إضافة متغير الجمهور وتحسين الهيكلة',
-            createdAt: now
-          }
+          { version: 1, content: 'لخّص النص التالي في 3 نقاط رئيسية.\n\nالنص:\n{{النص}}', notes: 'النسخة الأولية', createdAt: now - 86400000 },
+          { version: 2, content: 'ملخص تنفيذي للمشروع لجمهور {{الجمهور}}.\n\n1. الفكرة المحورية.\n2. أهم 3 قرارات.\n3. المخاطر المفتوحة.\n\nالنص:\n{{النص}}', notes: 'إضافة الجمهور', createdAt: now }
         ]
       },
       {
-        id: 'seed-2',
-        title: 'مراجعة معيارية لجودة إجابة النموذج',
-        category: 'تقييم نماذج',
-        model: 'Evaluation Rubric',
-        tags: ['تقييم', 'جودة', 'اختبار'],
-        score: 4,
-        pinned: false,
-        updatedAt: now - 3600000,
+        id: 'seed-2', title: 'قالب الإدارة', category: 'عمل', model: 'Claude / GPT',
+        tags: ['إدارة', 'قرارات'], score: 4, pinned: false, updatedAt: now - 3600000,
         versions: [
-          {
-            version: 1,
-            content: 'قيّم الإجابة التالية بناءً على السؤال الأصلي من حيث:\n- الدقة المباشرة (1-5)\n- الإيجاز وعدم الحشو (1-5)\n- وضوح الافتراضات أو الحدود\n\nالسؤال: {{السؤال}}\nالإجابة: {{الإجابة}}',
-            notes: 'قالب قياس أساسي لمقارنة النماذج',
-            createdAt: now - 3600000
-          }
+          { version: 1, content: 'حلّل الوضع التالي من منظور إداري واقترح خطة قرار:\n{{السياق}}', notes: 'إصدار الإدارة', createdAt: now - 3600000 }
         ]
       }
     ];
   }
 
   async function seedSamples() {
-    const seeds = getDefaultSeeds();
-    for (const s of seeds) await dbPut(s);
+    for (const s of getDefaultSeeds()) await dbPut(s);
     await refreshData();
     showToast('تمت إضافة نماذج البداية');
   }
 
-  /* ---------- Views & Navigation ---------- */
+  /* ========== التنقل ========== */
   function switchView(view) {
     document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
     document.getElementById(`view-${view}`).classList.add('active');
@@ -975,17 +978,12 @@
 
   function setCategory(cat) {
     activeCategory = cat;
-    document.querySelectorAll('#categoryChips .chip').forEach(c => {
-      c.classList.toggle('active', c.dataset.cat === cat);
-    });
+    document.querySelectorAll('#categoryChips .chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
     renderVault();
   }
 
-  function closeModal(id) {
-    document.getElementById(id).classList.remove('open');
-  }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-  /* ---------- Render Vault ---------- */
   async function refreshData() {
     allPrompts = await dbGetAll();
     renderVault();
@@ -997,6 +995,7 @@
     return vers[vers.length - 1] || { version: 1, content: '', notes: '', createdAt: item.updatedAt };
   }
 
+  /* ========== عرض الخزنة ========== */
   function renderVault() {
     const q = document.getElementById('searchInput').value.trim().toLowerCase();
     const sortBy = document.getElementById('sortSelect').value;
@@ -1009,17 +1008,9 @@
 
     let filtered = allPrompts.filter(item => {
       const latest = getLatestVersion(item);
-      const matchesCat =
-        activeCategory === 'all' ||
-        (activeCategory === 'pinned' ? item.pinned : item.category === activeCategory);
-      const haystack = [
-        item.title,
-        item.model || '',
-        item.category || '',
-        latest.content || '',
-        (item.tags || []).join(' ')
-      ].join(' ').toLowerCase();
-      return matchesCat && (!q || haystack.includes(q));
+      const matchesCat = activeCategory === 'all' || (activeCategory === 'pinned' ? item.pinned : item.category === activeCategory);
+      const hay = [item.title, item.model || '', item.category || '', latest.content || '', (item.tags || []).join(' ')].join(' ').toLowerCase();
+      return matchesCat && (!q || hay.includes(q));
     });
 
     filtered.sort((a, b) => {
@@ -1032,7 +1023,7 @@
 
     const list = document.getElementById('promptList');
     if (filtered.length === 0) {
-      list.innerHTML = `<div class="empty">لا توجد قوالب مطابقة.<br/>اضغط <strong>+ جديد</strong> لإضافة قالبك الأول.</div>`;
+      list.innerHTML = `<div class="empty">لا توجد قوالب مطابقة.<br/>اضغط <strong>+ جديد</strong> لإضافة قالب.</div>`;
       return;
     }
 
@@ -1042,18 +1033,14 @@
       const verCount = item.versions?.length || 1;
       const dateStr = new Date(item.updatedAt || Date.now()).toLocaleDateString('ar-SA');
       const idAttr = escAttr(item.id);
+      const wc = wordCount(latest.content);
 
       return `
-        <article class="card ${item.pinned ? 'pinned' : ''}">
+        <article class="card ${item.pinned ? 'pinned' : ''}" data-cat="${escapeHtml(item.category)}">
           <div class="card-top">
             <div class="card-title-wrap">
-              <h3 class="card-title">
-                ${item.pinned ? '<span title="مثبّت">★</span>' : ''}
-                ${escapeHtml(item.title)}
-              </h3>
-              <div class="card-sub">
-                ${escapeHtml(item.model || 'أي نموذج')} · تحديث ${dateStr}
-              </div>
+              <h3 class="card-title">${item.pinned ? '★ ' : ''}${escapeHtml(item.title)}</h3>
+              <div class="card-sub">${escapeHtml(item.model || 'أي نموذج')} · ${dateStr} · ${wc} كلمة</div>
             </div>
             <div class="badges">
               <span class="badge badge-cat">${escapeHtml(item.category)}</span>
@@ -1063,17 +1050,15 @@
             </div>
           </div>
 
-          <div class="content-box">${highlightVariables(latest.content)}</div>
+          <div class="content-box" onclick="openZenModal('${idAttr}')">${highlightVariables(latest.content)}</div>
 
-          ${(item.tags && item.tags.length) ? `
-            <div class="tags">
-              ${item.tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}
-            </div>` : ''}
+          ${(item.tags && item.tags.length) ? `<div class="tags">${item.tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}</div>` : ''}
 
           <div class="card-actions">
             <div class="action-group">
-              <button class="btn-success btn-sm" onclick="copyLatest('${idAttr}')">نسخ</button>
-              <button class="btn-purple btn-sm" onclick="openHistoryModal('${idAttr}')">الإصدارات</button>
+              <button class="btn-success btn-sm" onclick="copyLatest('${idAttr}')">نسخ القالب</button>
+              <button class="btn-purple btn-sm" onclick="openHistoryModal('${idAttr}')">الإصدارات (${verCount})</button>
+              <button class="btn-secondary btn-sm" onclick="openZenModal('${idAttr}')">تركيز</button>
               <button class="btn-secondary btn-sm" onclick="openEditorModal('${idAttr}')">تعديل</button>
             </div>
             <div class="action-group">
@@ -1086,7 +1071,7 @@
     }).join('');
   }
 
-  /* ---------- Editor Actions ---------- */
+  /* ========== المحرر ========== */
   function openEditorModal(id = null) {
     document.getElementById('secretAlert').classList.remove('show');
     if (id) {
@@ -1127,10 +1112,7 @@
     const content = document.getElementById('editContent').value.trim();
     const notes = document.getElementById('editNotes').value.trim() || (id ? 'تحديث للمحتوى' : 'الإصدار الأول');
 
-    if (!title || !content) {
-      showToast('أدخل العنوان والنص أولاً', true);
-      return;
-    }
+    if (!title || !content) { showToast('أدخل العنوان والنص أولاً', true); return; }
 
     const now = Date.now();
     if (id) {
@@ -1139,20 +1121,13 @@
       const versions = Array.isArray(existing.versions) ? [...existing.versions] : [];
       const latest = versions[versions.length - 1];
       if (!latest || latest.content !== content) {
-        versions.push({
-          version: (latest ? latest.version : 0) + 1,
-          content,
-          notes,
-          createdAt: now
-        });
+        versions.push({ version: (latest ? latest.version : 0) + 1, content, notes, createdAt: now });
       }
       await dbPut({ ...existing, title, category, model, score, tags, updatedAt: now, versions });
     } else {
       await dbPut({
         id: 'p-' + now + '-' + Math.random().toString(36).slice(2, 6),
-        title, category, model, score, tags,
-        pinned: false,
-        updatedAt: now,
+        title, category, model, score, tags, pinned: false, updatedAt: now,
         versions: [{ version: 1, content, notes, createdAt: now }]
       });
     }
@@ -1182,19 +1157,43 @@
     copyText(getLatestVersion(item).content, 'تم نسخ القالب');
   }
 
-  /* ---------- History & Diff ---------- */
+  /* ========== Zen Cockpit ========== */
+  function openZenModal(id) {
+    const item = allPrompts.find(p => p.id === id);
+    if (!item) return;
+    const latest = getLatestVersion(item);
+    document.getElementById('zenTitle').textContent = item.title;
+    document.getElementById('zenMetaLeft').textContent = `${wordCount(latest.content)} كلمة · v${latest.version}`;
+    document.getElementById('zenMetaRight').textContent = item.model || 'أي نموذج';
+    document.getElementById('zenBox').innerHTML = highlightVariables(latest.content);
+    const btn = document.getElementById('zenCopyBtn');
+    btn.onclick = () => copyText(latest.content, 'تم نسخ القالب من وضع التركيز');
+    document.getElementById('zenModal').classList.add('open');
+  }
+
+  /* ========== سجل الإصدارات + خط زمني ========== */
   function openHistoryModal(id) {
     const item = allPrompts.find(p => p.id === id);
     if (!item) return;
     document.getElementById('historyTitle').textContent = `سجل الإصدارات: ${item.title}`;
-    const diffArea = document.getElementById('historyDiffArea');
-    diffArea.style.display = 'none';
+    document.getElementById('historyDiffArea').style.display = 'none';
 
     const vers = [...(item.versions || [])].reverse();
     const latest = vers[0];
     const idAttr = escAttr(item.id);
 
-    document.getElementById('historyList').innerHTML = vers.map((v, idx) => `
+    const timelineHtml = `
+      <div class="timeline-wrap">
+        ${vers.map((v, idx) => `
+          <div class="timeline-node">
+            <div class="timeline-label">v${v.version} ${idx === 0 ? '— الحالي' : ''}</div>
+            <div style="font-size:.76rem; color:var(--muted)">${escapeHtml(v.notes || '')} · ${wordCount(v.content)} كلمة</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    const listHtml = vers.map((v, idx) => `
       <div class="version-item">
         <div class="version-head">
           <strong>الإصدار v${v.version} ${idx === 0 ? '(الحالي)' : ''}</strong>
@@ -1209,6 +1208,7 @@
       </div>
     `).join('');
 
+    document.getElementById('historyList').innerHTML = timelineHtml + listHtml;
     document.getElementById('historyModal').classList.add('open');
   }
 
@@ -1227,12 +1227,9 @@
     document.getElementById('historyDiffArea').style.display = 'block';
   }
 
-  /* ---------- A/B Compare ---------- */
+  /* ========== ساحة المقارنة A/B ========== */
   function openCompareModal() {
-    if (allPrompts.length < 2) {
-      showToast('أضف قالبين على الأقل للمقارنة', true);
-      return;
-    }
+    if (allPrompts.length < 2) { showToast('أضف قالبين على الأقل للمقارنة', true); return; }
     const opts = allPrompts.map(p => `<option value="${escAttr(p.id)}">${escapeHtml(p.title)}</option>`).join('');
     document.getElementById('compareA').innerHTML = opts;
     document.getElementById('compareB').innerHTML = opts;
@@ -1247,28 +1244,45 @@
     const a = allPrompts.find(p => p.id === idA);
     const b = allPrompts.find(p => p.id === idB);
     if (!a || !b) return;
-    document.getElementById('abDiffBox').innerHTML = computeLineDiff(getLatestVersion(a).content, getLatestVersion(b).content);
+
+    const la = getLatestVersion(a);
+    const lb = getLatestVersion(b);
+
+    document.getElementById('arenaGrid').innerHTML = `
+      <div class="arena-col a">
+        <div class="arena-head">
+          <span>A · ${escapeHtml(a.title)}</span>
+          <span class="badge badge-ver">v${la.version}</span>
+        </div>
+        <div class="arena-body">${escapeHtml(la.content)}</div>
+        <button class="btn-primary btn-sm btn-block" onclick="copyText(${JSON.stringify(la.content)}, 'تم نسخ A')">نسخ A</button>
+      </div>
+      <div class="arena-col b">
+        <div class="arena-head">
+          <span>B · ${escapeHtml(b.title)}</span>
+          <span class="badge badge-ver">v${lb.version}</span>
+        </div>
+        <div class="arena-body">${escapeHtml(lb.content)}</div>
+        <button class="btn-danger btn-sm btn-block" onclick="copyText(${JSON.stringify(lb.content)}, 'تم نسخ B')">نسخ B</button>
+      </div>
+    `;
+
+    document.getElementById('abDiffBox').innerHTML = computeLineDiff(la.content, lb.content);
   }
 
-  /* ---------- Variables Lab ---------- */
+  /* ========== مختبر المتغيرات ========== */
   function populateLabSelect() {
     const sel = document.getElementById('labPromptSelect');
     if (!sel) return;
-    const prev = sel.value; /* احتفظ بالاختيار السابق */
-
+    const prev = sel.value;
     if (allPrompts.length === 0) {
       sel.innerHTML = '<option value="">لا توجد قوالب</option>';
       document.getElementById('labVariablesContainer').innerHTML = '';
       document.getElementById('labOutput').value = '';
       return;
     }
-
     sel.innerHTML = allPrompts.map(p => `<option value="${escAttr(p.id)}">${escapeHtml(p.title)}</option>`).join('');
-
-    /* استعد الاختيار السابق إن كان لا يزال موجوداً */
-    if (prev && allPrompts.some(p => p.id === prev)) {
-      sel.value = prev;
-    }
+    if (prev && allPrompts.some(p => p.id === prev)) sel.value = prev;
     loadLabPrompt();
   }
 
@@ -1282,7 +1296,7 @@
 
     if (vars.length === 0) {
       container.innerHTML = '<p style="font-size:0.8rem; color:var(--muted);">هذا القالب لا يحتوي على متغيرات {{...}}.</p>';
-      document.getElementById('labOutput').value = content;
+      updateLabOutput();
       return;
     }
 
@@ -1300,53 +1314,48 @@
     const item = allPrompts.find(p => p.id === id);
     if (!item) return;
     let out = getLatestVersion(item).content;
+
+    const audience = document.getElementById('labAudience')?.value.trim();
+    const tone = document.getElementById('labTone')?.value;
+
     document.querySelectorAll('.lab-var-input').forEach(inp => {
       const name = inp.dataset.var;
-      const val = inp.value;
+      let val = inp.value;
+      if (!val && (name.includes('الجمهور') || name.toLowerCase().includes('audience')) && audience) val = audience;
+      if (!val && (name.includes('النبرة') || name.toLowerCase().includes('tone')) && tone) val = tone;
       if (val) {
         const safeRe = new RegExp('\\{\\{\\s*' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\}\\}', 'g');
-        /* استخدام دالة بدل نص لتفادي تفسير $& و $1 ورموز الاستبدال الخاصة */
         out = out.replace(safeRe, () => val);
       }
     });
+
     document.getElementById('labOutput').value = out;
   }
 
-  /* ---------- Crypto Export / Import (AES-GCM) ---------- */
+  /* ========== التصدير والاستيراد AES-GCM ========== */
   async function deriveKey(password, salt) {
     const enc = new TextEncoder();
     const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey(
       { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
-      keyMaterial,
-      { name: 'AES-GCM', length: 256 },
-      false,
-      ['encrypt', 'decrypt']
+      keyMaterial, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
     );
   }
-
   function bytesToB64(bytes) {
-    let bin = '';
-    bytes.forEach(b => bin += String.fromCharCode(b));
-    return btoa(bin);
+    let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin);
   }
-
   function b64ToBytes(b64) {
-    const bin = atob(b64);
-    const arr = new Uint8Array(bin.length);
+    const bin = atob(b64); const arr = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
     return arr;
   }
 
   async function exportBackup() {
     const password = document.getElementById('backupPassword').value;
-
-    /* crypto.subtle متاحة فقط في سياق آمن (HTTPS أو localhost) */
     if (password && !(window.crypto && window.crypto.subtle)) {
       showToast('التشفير متاح فقط عبر HTTPS أو localhost', true);
       return;
     }
-
     const payload = JSON.stringify({ exportedAt: new Date().toISOString(), items: allPrompts }, null, 2);
     let fileContent = payload;
     let filename = 'promptlab-vault-backup.json';
@@ -1356,23 +1365,15 @@
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const key = await deriveKey(password, salt);
       const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(payload)));
-      fileContent = JSON.stringify({
-        encrypted: true,
-        salt: bytesToB64(salt),
-        iv: bytesToB64(iv),
-        data: bytesToB64(cipher)
-      });
+      fileContent = JSON.stringify({ encrypted: true, salt: bytesToB64(salt), iv: bytesToB64(iv), data: bytesToB64(cipher) });
       filename = 'promptlab-vault-backup.enc';
     }
 
     const blob = new Blob([fileContent], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a); /* مطلوب لبعض المتصفحات (Safari/Firefox) */
-    a.click();
-    document.body.removeChild(a);
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToast(password ? 'تم التصدير مع تشفير AES-256' : 'تم تصدير النسخة الاحتياطية');
   }
@@ -1381,50 +1382,33 @@
     const file = event.target.files[0];
     if (!file) return;
     const password = document.getElementById('backupPassword').value;
-
     try {
       const text = await file.text();
       let parsed = JSON.parse(text);
-
       if (parsed.encrypted) {
-        if (!password) {
-          showToast('أدخل كلمة المرور لفك تشفير الملف', true);
-          event.target.value = '';
-          return;
-        }
-        if (!(window.crypto && window.crypto.subtle)) {
-          showToast('فك التشفير متاح فقط عبر HTTPS أو localhost', true);
-          event.target.value = '';
-          return;
-        }
+        if (!password) { showToast('أدخل كلمة المرور لفك التشفير', true); event.target.value = ''; return; }
+        if (!(window.crypto && window.crypto.subtle)) { showToast('فك التشفير يحتاج HTTPS', true); event.target.value = ''; return; }
         const key = await deriveKey(password, b64ToBytes(parsed.salt));
         const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(parsed.iv) }, key, b64ToBytes(parsed.data));
         parsed = JSON.parse(new TextDecoder().decode(plain));
       }
-
       const items = Array.isArray(parsed) ? parsed : parsed.items;
       if (!Array.isArray(items)) throw new Error('Invalid format');
 
       let imported = 0;
       for (const item of items) {
-        /* تحقق دقيق من بنية كل عنصر مستورد */
         if (!item || typeof item.id !== 'string' || !item.id.trim()) continue;
         if (typeof item.title !== 'string' || !item.title.trim()) continue;
-
         const rawVersions = Array.isArray(item.versions) ? item.versions : [];
-        const versions = rawVersions
-          .filter(v => v && typeof v.content === 'string')
-          .map((v, i) => ({
-            version: Number.isFinite(v.version) ? v.version : i + 1,
-            content: v.content,
-            notes: typeof v.notes === 'string' ? v.notes : '',
-            createdAt: Number.isFinite(v.createdAt) ? v.createdAt : Date.now()
-          }));
-        if (versions.length === 0) continue;
-
+        const versions = rawVersions.filter(v => v && typeof v.content === 'string').map((v, i) => ({
+          version: Number.isFinite(v.version) ? v.version : i + 1,
+          content: v.content,
+          notes: typeof v.notes === 'string' ? v.notes : '',
+          createdAt: Number.isFinite(v.createdAt) ? v.createdAt : Date.now()
+        }));
+        if (!versions.length) continue;
         await dbPut({
-          id: item.id,
-          title: item.title,
+          id: item.id, title: item.title,
           category: typeof item.category === 'string' ? item.category : 'عمل',
           model: typeof item.model === 'string' ? item.model : '',
           tags: Array.isArray(item.tags) ? item.tags.filter(t => typeof t === 'string') : [],
@@ -1435,7 +1419,6 @@
         });
         imported++;
       }
-
       await refreshData();
       showToast(`تم استيراد ${imported} قالب بنجاح`);
     } catch {
@@ -1451,17 +1434,17 @@
     showToast('تم مسح البيانات');
   }
 
-  /* ---------- Bootstrap ---------- */
+  /* ========== التشغيل ========== */
   (async function init() {
+    let savedTheme = 'spotlight';
+    try { savedTheme = localStorage.getItem('pl_theme') || 'spotlight'; } catch {}
+    applyTheme(savedTheme, true);
+
     try {
       db = await openDB();
       allPrompts = await dbGetAll();
-      if (allPrompts.length === 0) {
-        await seedSamples();
-      } else {
-        renderVault();
-        populateLabSelect();
-      }
+      if (allPrompts.length === 0) await seedSamples();
+      else { renderVault(); populateLabSelect(); }
     } catch (err) {
       document.getElementById('dbStatus').textContent = 'تعذر فتح IndexedDB';
       showToast('تعذر تشغيل قاعدة البيانات المحلية', true);
