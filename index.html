@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PromptLab Vault Pro — مختبر وخزنة البرومبتات</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-elevated: #1c2842;
+      --surface-input: #080d1a;
+      --border: #283552;
+      --border-focus: #38bdf8;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-dark: #0284c7;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      display: grid;
+      place-items: center;
+      color: #082f49;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.08s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    button:active { transform: scale(0.95); }
+
+    .btn-primary { background: var(--accent); color: #082f49; }
+    .btn-secondary { background: var(--surface-elevated); color: var(--text); border: 1px solid var(--border); }
+    .btn-success { background: var(--success-soft); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .btn-warning { background: var(--warning-soft); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .btn-purple { background: var(--purple-soft); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.35); }
+    .btn-danger { background: var(--danger-soft); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; }
+    .btn-icon { width: 34px; height: 34px; padding: 0; }
+
+    /* Search & Filter */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      background: var(--surface-input);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--border-focus);
+    }
+
+    .chip-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chip-bar::-webkit-scrollbar { display: none; }
+
+    .chip {
+      white-space: nowrap;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    /* View Tabs (Bottom Nav for Mobile Ergonomics) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(11, 17, 32, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .nav-item {
+      background: transparent;
+      color: var(--muted);
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.7rem;
+      padding: 6px 14px;
+      border-radius: 10px;
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .nav-item span.icon { font-size: 1.05rem; }
+
+    /* Stats Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-box .val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-box .lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .card.pinned {
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.15);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-cat { background: var(--accent-soft); color: var(--accent); }
+    .badge-ver { background: var(--purple-soft); color: #c4b5fd; }
+    .badge-var { background: var(--warning-soft); color: #fcd34d; }
+    .badge-score { background: var(--success-soft); color: #6ee7b7; }
+
+    .content-box {
+      background: var(--surface-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 150px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+
+    .var-highlight {
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: rgba(139, 155, 180, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid rgba(40, 53, 82, 0.65);
+    }
+
+    .action-group {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    /* Secret Warning */
+    .secret-alert {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .secret-alert.show { display: block; }
+
+    /* Diff Viewer */
+    .diff-container {
+      background: var(--surface-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      max-height: 260px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .diff-add { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; display: block; padding: 0 4px; border-radius: 3px; }
+    .diff-del { background: rgba(239, 68, 68, 0.18); color: #fca5a5; display: block; padding: 0 4px; border-radius: 3px; text-decoration: line-through; }
+    .diff-same { color: var(--muted); display: block; padding: 0 4px; }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    textarea {
+      min-height: 135px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Version Item */
+    .version-item {
+      background: var(--surface-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .version-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+    }
+
+    /* Empty State */
+    .empty {
+      text-align: center;
+      padding: 42px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--success);
+      color: #052e16;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 9px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 120;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.error {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Panels */
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .setting-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .setting-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+    }
+
+    .setting-card p {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .btn-block { width: 100%; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <div class="brand">
+      <div class="brand-icon">PL</div>
+      <div>
+        <h1>PromptLab Vault</h1>
+        <span id="dbStatus">IndexedDB · محلي وسريع</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary btn-sm" onclick="openCompareModal()">مقارنة A/B</button>
+      <button class="btn-primary btn-sm" onclick="openEditorModal()">+ جديد</button>
+    </div>
+  </div>
+
+  <div id="vaultControls">
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="ابحث بالعنوان، المحتوى، النموذج، أو الوسم..." oninput="renderVault()" />
+      <select id="sortSelect" onchange="renderVault()" style="width: 118px;">
+        <option value="updated">الأحدث</option>
+        <option value="title">الأبجدي</option>
+        <option value="score">الأعلى تقييماً</option>
+        <option value="versions">الأكثر نسخاً</option>
+      </select>
+    </div>
+    <div class="chip-bar" id="categoryChips">
+      <button class="chip active" data-cat="all" onclick="setCategory('all')">الكل</button>
+      <button class="chip" data-cat="pinned" onclick="setCategory('pinned')">المثبّت</button>
+      <button class="chip" data-cat="عمل" onclick="setCategory('عمل')">عمل</button>
+      <button class="chip" data-cat="تقييم نماذج" onclick="setCategory('تقييم نماذج')">تقييم نماذج</button>
+      <button class="chip" data-cat="برمجة" onclick="setCategory('برمجة')">برمجة</button>
+      <button class="chip" data-cat="إبداعي" onclick="setCategory('إبداعي')">إبداعي</button>
+      <button class="chip" data-cat="نظام" onclick="setCategory('نظام')">تعليمات نظام</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- VIEW 1: VAULT -->
+  <section id="view-vault" class="view-panel active">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="val" id="statTotal">0</div>
+        <div class="lbl">إجمالي القوالب</div>
+      </div>
+      <div class="stat-box">
+        <div class="val" id="statVersions">0</div>
+        <div class="lbl">إصدارات محفوظة</div>
+      </div>
+      <div class="stat-box">
+        <div class="val" id="statPinned">0</div>
+        <div class="lbl">مثبّت في الأعلى</div>
+      </div>
+    </div>
+    <div id="promptList"></div>
+  </section>
+
+  <!-- VIEW 2: COMPARE / PLAYGROUND -->
+  <section id="view-lab" class="view-panel">
+    <div class="setting-card">
+      <h3>مختبر المتغيرات والتجربة السريعة</h3>
+      <p>اختر قالباً يحتوي على متغيرات بصيغة <span class="var-highlight">{{اسم_المتغير}}</span> لتعبئته ونسخ النسخة النهائية فوراً.</p>
+      <div class="form-group">
+        <label>اختر القالب</label>
+        <select id="labPromptSelect" onchange="loadLabPrompt()"></select>
+      </div>
+      <div id="labVariablesContainer"></div>
+      <div class="form-group">
+        <label>الناتج الجاهز للنسخ</label>
+        <textarea id="labOutput" readonly style="min-height: 150px;"></textarea>
+      </div>
+      <div class="action-group">
+        <button class="btn-success btn-block" onclick="copyText(document.getElementById('labOutput').value, 'تم نسخ النص النهائي')">نسخ الناتج النهائي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: SETTINGS & BACKUP -->
+  <section id="view-settings" class="view-panel">
+    <div class="setting-card">
+      <h3>النسخ الاحتياطي والتشفير (AES-GCM)</h3>
+      <p>صدّر جميع قوالبك مع سجل إصداراتها الكامل كملف JSON عادي أو مشفّر بكلمة مرور (لا تُرسل أي بيانات لخادم خارجي).</p>
+      <div class="form-group">
+        <label>كلمة مرور التشفير / فك التشفير (اختيارية)</label>
+        <input type="password" id="backupPassword" placeholder="اتركها فارغة للتصدير العادي JSON" />
+      </div>
+      <div class="form-row">
+        <button class="btn-primary" onclick="exportBackup()">تصدير النسخة</button>
+        <button class="btn-secondary" onclick="document.getElementById('importFile').click()">استيراد نسخة</button>
+      </div>
+      <input type="file" id="importFile" accept=".json,.enc" style="display:none" onchange="importBackup(event)" />
+    </div>
+
+    <div class="setting-card">
+      <h3>إدارة البيانات المحلية</h3>
+      <p>التطبيق يعتمد على قاعدة بيانات المتصفح <strong>IndexedDB</strong> وهي أكثر استقراراً وسعة بكثير من localStorage.</p>
+      <div class="form-row">
+        <button class="btn-warning" onclick="seedSamples()">استعادة نماذج البداية</button>
+        <button class="btn-danger" onclick="clearAllData()">مسح جميع البيانات</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-view="vault" onclick="switchView('vault')">
+    <span class="icon">▣</span>
+    <span>الخزنة</span>
+  </button>
+  <button class="nav-item" data-view="lab" onclick="switchView('lab')">
+    <span class="icon">◈</span>
+    <span>المختبر</span>
+  </button>
+  <button class="nav-item" data-view="settings" onclick="switchView('settings')">
+    <span class="icon">⚙</span>
+    <span>النسخ والأمان</span>
+  </button>
+</nav>
+
+<!-- Editor Modal -->
+<div class="modal-backdrop" id="editorModal" onclick="if(event.target===this) closeModal('editorModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="editorTitle">قالب جديد</h2>
+      <button class="btn-secondary btn-sm" onclick="closeModal('editorModal')">إغلاق</button>
+    </div>
+
+    <input type="hidden" id="editId" />
+
+    <div class="secret-alert" id="secretAlert">
+      تنبيه أمان: تم رصد نص يشبه مفتاح API أو رمز وصول داخل المحتوى. تجنّب حفظ المفاتيح السرية داخل القوالب.
+    </div>
+
+    <div class="form-group">
+      <label>العنوان</label>
+      <input type="text" id="editTitle" placeholder="مثال: مراجعة جودة مخرجات النموذج" />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>التصنيف</label>
+        <select id="editCategory">
+          <option value="عمل">عمل</option>
+          <option value="تقييم نماذج">تقييم نماذج</option>
+          <option value="برمجة">برمجة</option>
+          <option value="إبداعي">إبداعي</option>
+          <option value="نظام">نظام</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>النموذج المستهدف</label>
+        <input type="text" id="editModel" placeholder="مثال: Gemini / GPT / Claude" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>التقييم المعياري (1 إلى 5)</label>
+        <select id="editScore">
+          <option value="0">غير مقيّم</option>
+          <option value="5">5 / 5 — ممتاز</option>
+          <option value="4">4 / 5 — جيد جداً</option>
+          <option value="3">3 / 5 — مقبول</option>
+          <option value="2">2 / 5 — يحتاج تحسين</option>
+          <option value="1">1 / 5 — ضعيف</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>الوسوم (بفاصلة)</label>
+        <input type="text" id="editTags" placeholder="تلخيص, جودة, عربي" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>نص البرومبت (استخدم {{متغير}} للحقول القابلة للتعبئة)</label>
+      <textarea id="editContent" placeholder="اكتب النص هنا..." oninput="checkSecrets(this.value)"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>ملاحظة التغيير / التقييم</label>
+      <input type="text" id="editNotes" placeholder="سبب التعديل أو ملاحظات الاختبار..." />
+    </div>
+
+    <div class="form-row" style="margin-top: 14px;">
+      <button class="btn-primary" onclick="savePrompt()">حفظ كإصدار جديد</button>
+      <button class="btn-secondary" onclick="closeModal('editorModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Versions & Diff Modal -->
+<div class="modal-backdrop" id="historyModal" onclick="if(event.target===this) closeModal('historyModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="historyTitle">سجل الإصدارات والمقارنة</h2>
+      <button class="btn-secondary btn-sm" onclick="closeModal('historyModal')">إغلاق</button>
+    </div>
+    <div id="historyDiffArea" style="display:none; margin-bottom:14px;">
+      <label>مقارنة الفروقات (الأخضر مضاف · الأحمر محذوف)</label>
+      <div class="diff-container" id="historyDiffBox"></div>
+    </div>
+    <div id="historyList"></div>
+  </div>
+</div>
+
+<!-- A/B Compare Modal -->
+<div class="modal-backdrop" id="compareModal" onclick="if(event.target===this) closeModal('compareModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>مقارنة قالبين (A / B Diff)</h2>
+      <button class="btn-secondary btn-sm" onclick="closeModal('compareModal')">إغلاق</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>القالب الأول (A)</label>
+        <select id="compareA" onchange="renderABDiff()"></select>
+      </div>
+      <div class="form-group">
+        <label>القالب الثاني (B)</label>
+        <select id="compareB" onchange="renderABDiff()"></select>
+      </div>
+    </div>
+    <label>الاختلافات السطرية بين A و B</label>
+    <div class="diff-container" id="abDiffBox">اختر قالبين للمقارنة...</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const DB_NAME = 'PromptLabVaultDB';
+  const DB_VERSION = 1;
+  const STORE_NAME = 'prompts';
+  let db = null;
+  let allPrompts = [];
+  let activeCategory = 'all';
+
+  /* ---------- IndexedDB Layer ---------- */
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const database = e.target.result;
+        if (!database.objectStoreNames.contains(STORE_NAME)) {
+          database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = (e) => resolve(e.target.result);
+      req.onerror = (e) => reject(e.target.error);
+    });
+  }
+
+  function dbGetAll() {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const req = tx.objectStore(STORE_NAME).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function dbPut(item) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const req = tx.objectStore(STORE_NAME).put(item);
+      req.onsuccess = () => resolve();
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function dbDelete(id) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const req = tx.objectStore(STORE_NAME).delete(id);
+      req.onsuccess = () => resolve();
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function dbClear() {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const req = tx.objectStore(STORE_NAME).clear();
+      req.onsuccess = () => resolve();
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  /* ---------- Utilities ---------- */
+  function showToast(msg, isError = false) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast show' + (isError ? ' error' : '');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /* يهرّب المعرّفات المُدرجة داخل سمات onclick="..." لمنع كسر السمة أو الحقن */
+  function escAttr(str) {
+    return escapeHtml(str).replace(/'/g, '&#39;');
+  }
+
+  function extractVariables(text) {
+    const matches = [...String(text).matchAll(/\{\{\s*([^}]+?)\s*\}\}/g)].map(m => m[1].trim());
+    return [...new Set(matches)];
+  }
+
+  function highlightVariables(text) {
+    return escapeHtml(text).replace(/\{\{\s*([^}]+?)\s*\}\}/g, '<span class="var-highlight">{{$1}}</span>');
+  }
+
+  function checkSecrets(text) {
+    const patterns = [
+      /sk-[a-zA-Z0-9_-]{16,}/,
+      /AIza[0-9A-Za-z\-_]{20,}/,
+      /ghp_[a-zA-Z0-9]{20,}/,
+      /xox[baprs]-[a-zA-Z0-9-]{10,}/
+    ];
+    const found = patterns.some(re => re.test(text));
+    document.getElementById('secretAlert').classList.toggle('show', found);
+    return found;
+  }
+
+  function copyText(text, successMsg = 'تم النسخ') {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, msg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(msg);
+  }
+
+  function computeLineDiff(oldText, newText) {
+    const oldLines = String(oldText || '').split('\n');
+    const newLines = String(newText || '').split('\n');
+    const maxLen = Math.max(oldLines.length, newLines.length);
+    const out = [];
+    for (let i = 0; i < maxLen; i++) {
+      const a = oldLines[i];
+      const b = newLines[i];
+      if (a === b) {
+        out.push(`<span class="diff-same">  ${escapeHtml(a ?? '')}</span>`);
+      } else {
+        if (a !== undefined) out.push(`<span class="diff-del">- ${escapeHtml(a)}</span>`);
+        if (b !== undefined) out.push(`<span class="diff-add">+ ${escapeHtml(b)}</span>`);
+      }
+    }
+    return out.join('');
+  }
+
+  /* ---------- Sample Seeds ---------- */
+  function getDefaultSeeds() {
+    const now = Date.now();
+    return [
+      {
+        id: 'seed-1',
+        title: 'ملخص تنفيذي قابل للتنفيذ',
+        category: 'عمل',
+        model: 'General LLM',
+        tags: ['تلخيص', 'اجتماعات', 'عربي'],
+        score: 5,
+        pinned: true,
+        updatedAt: now,
+        versions: [
+          {
+            version: 1,
+            content: 'لخّص النص التالي في 3 نقاط رئيسية واضحة.\n\nالنص:\n{{النص}}',
+            notes: 'النسخة الأولية',
+            createdAt: now - 86400000
+          },
+          {
+            version: 2,
+            content: 'لخّص النص التالي لجمهور {{الجمهور}} في:\n1. الفكرة المحورية في جملة واحدة.\n2. أهم 3 قرارات أو إجراءات مطلوبة.\n3. أي مخاطرة أو سؤال مفتوح.\n\nالنص:\n{{النص}}',
+            notes: 'إضافة متغير الجمهور وتحسين الهيكلة',
+            createdAt: now
+          }
+        ]
+      },
+      {
+        id: 'seed-2',
+        title: 'مراجعة معيارية لجودة إجابة النموذج',
+        category: 'تقييم نماذج',
+        model: 'Evaluation Rubric',
+        tags: ['تقييم', 'جودة', 'اختبار'],
+        score: 4,
+        pinned: false,
+        updatedAt: now - 3600000,
+        versions: [
+          {
+            version: 1,
+            content: 'قيّم الإجابة التالية بناءً على السؤال الأصلي من حيث:\n- الدقة المباشرة (1-5)\n- الإيجاز وعدم الحشو (1-5)\n- وضوح الافتراضات أو الحدود\n\nالسؤال: {{السؤال}}\nالإجابة: {{الإجابة}}',
+            notes: 'قالب قياس أساسي لمقارنة النماذج',
+            createdAt: now - 3600000
+          }
+        ]
+      }
+    ];
+  }
+
+  async function seedSamples() {
+    const seeds = getDefaultSeeds();
+    for (const s of seeds) await dbPut(s);
+    await refreshData();
+    showToast('تمت إضافة نماذج البداية');
+  }
+
+  /* ---------- Views & Navigation ---------- */
+  function switchView(view) {
+    document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(`view-${view}`).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === view));
+    document.getElementById('vaultControls').style.display = view === 'vault' ? 'block' : 'none';
+    if (view === 'lab') populateLabSelect();
+  }
+
+  function setCategory(cat) {
+    activeCategory = cat;
+    document.querySelectorAll('#categoryChips .chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.cat === cat);
+    });
+    renderVault();
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  /* ---------- Render Vault ---------- */
+  async function refreshData() {
+    allPrompts = await dbGetAll();
+    renderVault();
+    populateLabSelect();
+  }
+
+  function getLatestVersion(item) {
+    const vers = item.versions || [];
+    return vers[vers.length - 1] || { version: 1, content: '', notes: '', createdAt: item.updatedAt };
+  }
+
+  function renderVault() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const sortBy = document.getElementById('sortSelect').value;
+
+    const totalVersions = allPrompts.reduce((acc, p) => acc + ((p.versions && p.versions.length) || 0), 0);
+    const totalPinned = allPrompts.filter(p => p.pinned).length;
+    document.getElementById('statTotal').textContent = allPrompts.length;
+    document.getElementById('statVersions').textContent = totalVersions;
+    document.getElementById('statPinned').textContent = totalPinned;
+
+    let filtered = allPrompts.filter(item => {
+      const latest = getLatestVersion(item);
+      const matchesCat =
+        activeCategory === 'all' ||
+        (activeCategory === 'pinned' ? item.pinned : item.category === activeCategory);
+      const haystack = [
+        item.title,
+        item.model || '',
+        item.category || '',
+        latest.content || '',
+        (item.tags || []).join(' ')
+      ].join(' ').toLowerCase();
+      return matchesCat && (!q || haystack.includes(q));
+    });
+
+    filtered.sort((a, b) => {
+      if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+      if (sortBy === 'title') return a.title.localeCompare(b.title, 'ar');
+      if (sortBy === 'score') return (b.score || 0) - (a.score || 0);
+      if (sortBy === 'versions') return ((b.versions?.length || 0) - (a.versions?.length || 0));
+      return (b.updatedAt || 0) - (a.updatedAt || 0);
+    });
+
+    const list = document.getElementById('promptList');
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="empty">لا توجد قوالب مطابقة.<br/>اضغط <strong>+ جديد</strong> لإضافة قالبك الأول.</div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(item => {
+      const latest = getLatestVersion(item);
+      const vars = extractVariables(latest.content);
+      const verCount = item.versions?.length || 1;
+      const dateStr = new Date(item.updatedAt || Date.now()).toLocaleDateString('ar-SA');
+      const idAttr = escAttr(item.id);
+
+      return `
+        <article class="card ${item.pinned ? 'pinned' : ''}">
+          <div class="card-top">
+            <div class="card-title-wrap">
+              <h3 class="card-title">
+                ${item.pinned ? '<span title="مثبّت">★</span>' : ''}
+                ${escapeHtml(item.title)}
+              </h3>
+              <div class="card-sub">
+                ${escapeHtml(item.model || 'أي نموذج')} · تحديث ${dateStr}
+              </div>
+            </div>
+            <div class="badges">
+              <span class="badge badge-cat">${escapeHtml(item.category)}</span>
+              <span class="badge badge-ver">v${latest.version} (${verCount})</span>
+              ${item.score ? `<span class="badge badge-score">${item.score}/5</span>` : ''}
+              ${vars.length ? `<span class="badge badge-var">${vars.length} متغير</span>` : ''}
+            </div>
+          </div>
+
+          <div class="content-box">${highlightVariables(latest.content)}</div>
+
+          ${(item.tags && item.tags.length) ? `
+            <div class="tags">
+              ${item.tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}
+            </div>` : ''}
+
+          <div class="card-actions">
+            <div class="action-group">
+              <button class="btn-success btn-sm" onclick="copyLatest('${idAttr}')">نسخ</button>
+              <button class="btn-purple btn-sm" onclick="openHistoryModal('${idAttr}')">الإصدارات</button>
+              <button class="btn-secondary btn-sm" onclick="openEditorModal('${idAttr}')">تعديل</button>
+            </div>
+            <div class="action-group">
+              <button class="btn-warning btn-sm" onclick="togglePin('${idAttr}')">${item.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
+              <button class="btn-danger btn-sm" onclick="removePrompt('${idAttr}')">حذف</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  /* ---------- Editor Actions ---------- */
+  function openEditorModal(id = null) {
+    document.getElementById('secretAlert').classList.remove('show');
+    if (id) {
+      const item = allPrompts.find(p => p.id === id);
+      if (!item) return;
+      const latest = getLatestVersion(item);
+      document.getElementById('editorTitle').textContent = 'تعديل (سيُحفظ كإصدار جديد)';
+      document.getElementById('editId').value = item.id;
+      document.getElementById('editTitle').value = item.title;
+      document.getElementById('editCategory').value = item.category;
+      document.getElementById('editModel').value = item.model || '';
+      document.getElementById('editScore').value = String(item.score || 0);
+      document.getElementById('editTags').value = (item.tags || []).join(', ');
+      document.getElementById('editContent').value = latest.content;
+      document.getElementById('editNotes').value = '';
+      checkSecrets(latest.content);
+    } else {
+      document.getElementById('editorTitle').textContent = 'إضافة قالب جديد';
+      document.getElementById('editId').value = '';
+      document.getElementById('editTitle').value = '';
+      document.getElementById('editCategory').value = 'عمل';
+      document.getElementById('editModel').value = '';
+      document.getElementById('editScore').value = '0';
+      document.getElementById('editTags').value = '';
+      document.getElementById('editContent').value = '';
+      document.getElementById('editNotes').value = '';
+    }
+    document.getElementById('editorModal').classList.add('open');
+  }
+
+  async function savePrompt() {
+    const id = document.getElementById('editId').value.trim();
+    const title = document.getElementById('editTitle').value.trim();
+    const category = document.getElementById('editCategory').value;
+    const model = document.getElementById('editModel').value.trim();
+    const score = Number(document.getElementById('editScore').value) || 0;
+    const tags = document.getElementById('editTags').value.split(',').map(t => t.trim()).filter(Boolean);
+    const content = document.getElementById('editContent').value.trim();
+    const notes = document.getElementById('editNotes').value.trim() || (id ? 'تحديث للمحتوى' : 'الإصدار الأول');
+
+    if (!title || !content) {
+      showToast('أدخل العنوان والنص أولاً', true);
+      return;
+    }
+
+    const now = Date.now();
+    if (id) {
+      const existing = allPrompts.find(p => p.id === id);
+      if (!existing) return;
+      const versions = Array.isArray(existing.versions) ? [...existing.versions] : [];
+      const latest = versions[versions.length - 1];
+      if (!latest || latest.content !== content) {
+        versions.push({
+          version: (latest ? latest.version : 0) + 1,
+          content,
+          notes,
+          createdAt: now
+        });
+      }
+      await dbPut({ ...existing, title, category, model, score, tags, updatedAt: now, versions });
+    } else {
+      await dbPut({
+        id: 'p-' + now + '-' + Math.random().toString(36).slice(2, 6),
+        title, category, model, score, tags,
+        pinned: false,
+        updatedAt: now,
+        versions: [{ version: 1, content, notes, createdAt: now }]
+      });
+    }
+
+    closeModal('editorModal');
+    await refreshData();
+    showToast('تم الحفظ في IndexedDB');
+  }
+
+  async function togglePin(id) {
+    const item = allPrompts.find(p => p.id === id);
+    if (!item) return;
+    await dbPut({ ...item, pinned: !item.pinned });
+    await refreshData();
+  }
+
+  async function removePrompt(id) {
+    if (!confirm('حذف هذا القالب وجميع إصداراته؟')) return;
+    await dbDelete(id);
+    await refreshData();
+    showToast('تم الحذف');
+  }
+
+  function copyLatest(id) {
+    const item = allPrompts.find(p => p.id === id);
+    if (!item) return;
+    copyText(getLatestVersion(item).content, 'تم نسخ القالب');
+  }
+
+  /* ---------- History & Diff ---------- */
+  function openHistoryModal(id) {
+    const item = allPrompts.find(p => p.id === id);
+    if (!item) return;
+    document.getElementById('historyTitle').textContent = `سجل الإصدارات: ${item.title}`;
+    const diffArea = document.getElementById('historyDiffArea');
+    diffArea.style.display = 'none';
+
+    const vers = [...(item.versions || [])].reverse();
+    const latest = vers[0];
+    const idAttr = escAttr(item.id);
+
+    document.getElementById('historyList').innerHTML = vers.map((v, idx) => `
+      <div class="version-item">
+        <div class="version-head">
+          <strong>الإصدار v${v.version} ${idx === 0 ? '(الحالي)' : ''}</strong>
+          <span style="color:var(--muted)">${new Date(v.createdAt).toLocaleString('ar-SA')}</span>
+        </div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;">${escapeHtml(v.notes || '')}</div>
+        <div class="content-box" style="max-height:100px; margin-bottom:8px;">${escapeHtml(v.content)}</div>
+        <div class="action-group">
+          <button class="btn-success btn-sm" onclick="copyVersion('${idAttr}', ${v.version})">نسخ</button>
+          ${idx > 0 ? `<button class="btn-purple btn-sm" onclick="showVersionDiff('${idAttr}', ${v.version}, ${latest.version})">مقارنة بالحالي</button>` : ''}
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('historyModal').classList.add('open');
+  }
+
+  function copyVersion(id, verNum) {
+    const item = allPrompts.find(p => p.id === id);
+    const v = item?.versions?.find(x => x.version === verNum);
+    if (v) copyText(v.content, `تم نسخ الإصدار v${verNum}`);
+  }
+
+  function showVersionDiff(id, oldVer, newVer) {
+    const item = allPrompts.find(p => p.id === id);
+    const a = item?.versions?.find(x => x.version === oldVer);
+    const b = item?.versions?.find(x => x.version === newVer);
+    if (!a || !b) return;
+    document.getElementById('historyDiffBox').innerHTML = computeLineDiff(a.content, b.content);
+    document.getElementById('historyDiffArea').style.display = 'block';
+  }
+
+  /* ---------- A/B Compare ---------- */
+  function openCompareModal() {
+    if (allPrompts.length < 2) {
+      showToast('أضف قالبين على الأقل للمقارنة', true);
+      return;
+    }
+    const opts = allPrompts.map(p => `<option value="${escAttr(p.id)}">${escapeHtml(p.title)}</option>`).join('');
+    document.getElementById('compareA').innerHTML = opts;
+    document.getElementById('compareB').innerHTML = opts;
+    document.getElementById('compareB').selectedIndex = 1;
+    renderABDiff();
+    document.getElementById('compareModal').classList.add('open');
+  }
+
+  function renderABDiff() {
+    const idA = document.getElementById('compareA').value;
+    const idB = document.getElementById('compareB').value;
+    const a = allPrompts.find(p => p.id === idA);
+    const b = allPrompts.find(p => p.id === idB);
+    if (!a || !b) return;
+    document.getElementById('abDiffBox').innerHTML = computeLineDiff(getLatestVersion(a).content, getLatestVersion(b).content);
+  }
+
+  /* ---------- Variables Lab ---------- */
+  function populateLabSelect() {
+    const sel = document.getElementById('labPromptSelect');
+    if (!sel) return;
+    const prev = sel.value; /* احتفظ بالاختيار السابق */
+
+    if (allPrompts.length === 0) {
+      sel.innerHTML = '<option value="">لا توجد قوالب</option>';
+      document.getElementById('labVariablesContainer').innerHTML = '';
+      document.getElementById('labOutput').value = '';
+      return;
+    }
+
+    sel.innerHTML = allPrompts.map(p => `<option value="${escAttr(p.id)}">${escapeHtml(p.title)}</option>`).join('');
+
+    /* استعد الاختيار السابق إن كان لا يزال موجوداً */
+    if (prev && allPrompts.some(p => p.id === prev)) {
+      sel.value = prev;
+    }
+    loadLabPrompt();
+  }
+
+  function loadLabPrompt() {
+    const id = document.getElementById('labPromptSelect').value;
+    const item = allPrompts.find(p => p.id === id);
+    const container = document.getElementById('labVariablesContainer');
+    if (!item) { container.innerHTML = ''; return; }
+    const content = getLatestVersion(item).content;
+    const vars = extractVariables(content);
+
+    if (vars.length === 0) {
+      container.innerHTML = '<p style="font-size:0.8rem; color:var(--muted);">هذا القالب لا يحتوي على متغيرات {{...}}.</p>';
+      document.getElementById('labOutput').value = content;
+      return;
+    }
+
+    container.innerHTML = vars.map(v => `
+      <div class="form-group">
+        <label>${escapeHtml(v)}</label>
+        <input type="text" class="lab-var-input" data-var="${escAttr(v)}" placeholder="أدخل قيمة ${escapeHtml(v)}" oninput="updateLabOutput()" />
+      </div>
+    `).join('');
+    updateLabOutput();
+  }
+
+  function updateLabOutput() {
+    const id = document.getElementById('labPromptSelect').value;
+    const item = allPrompts.find(p => p.id === id);
+    if (!item) return;
+    let out = getLatestVersion(item).content;
+    document.querySelectorAll('.lab-var-input').forEach(inp => {
+      const name = inp.dataset.var;
+      const val = inp.value;
+      if (val) {
+        const safeRe = new RegExp('\\{\\{\\s*' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\}\\}', 'g');
+        /* استخدام دالة بدل نص لتفادي تفسير $& و $1 ورموز الاستبدال الخاصة */
+        out = out.replace(safeRe, () => val);
+      }
+    });
+    document.getElementById('labOutput').value = out;
+  }
+
+  /* ---------- Crypto Export / Import (AES-GCM) ---------- */
+  async function deriveKey(password, salt) {
+    const enc = new TextEncoder();
+    const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+      keyMaterial,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt', 'decrypt']
+    );
+  }
+
+  function bytesToB64(bytes) {
+    let bin = '';
+    bytes.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin);
+  }
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+
+  async function exportBackup() {
+    const password = document.getElementById('backupPassword').value;
+
+    /* crypto.subtle متاحة فقط في سياق آمن (HTTPS أو localhost) */
+    if (password && !(window.crypto && window.crypto.subtle)) {
+      showToast('التشفير متاح فقط عبر HTTPS أو localhost', true);
+      return;
+    }
+
+    const payload = JSON.stringify({ exportedAt: new Date().toISOString(), items: allPrompts }, null, 2);
+    let fileContent = payload;
+    let filename = 'promptlab-vault-backup.json';
+
+    if (password) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(password, salt);
+      const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(payload)));
+      fileContent = JSON.stringify({
+        encrypted: true,
+        salt: bytesToB64(salt),
+        iv: bytesToB64(iv),
+        data: bytesToB64(cipher)
+      });
+      filename = 'promptlab-vault-backup.enc';
+    }
+
+    const blob = new Blob([fileContent], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a); /* مطلوب لبعض المتصفحات (Safari/Firefox) */
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(password ? 'تم التصدير مع تشفير AES-256' : 'تم تصدير النسخة الاحتياطية');
+  }
+
+  async function importBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const password = document.getElementById('backupPassword').value;
+
+    try {
+      const text = await file.text();
+      let parsed = JSON.parse(text);
+
+      if (parsed.encrypted) {
+        if (!password) {
+          showToast('أدخل كلمة المرور لفك تشفير الملف', true);
+          event.target.value = '';
+          return;
+        }
+        if (!(window.crypto && window.crypto.subtle)) {
+          showToast('فك التشفير متاح فقط عبر HTTPS أو localhost', true);
+          event.target.value = '';
+          return;
+        }
+        const key = await deriveKey(password, b64ToBytes(parsed.salt));
+        const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(parsed.iv) }, key, b64ToBytes(parsed.data));
+        parsed = JSON.parse(new TextDecoder().decode(plain));
+      }
+
+      const items = Array.isArray(parsed) ? parsed : parsed.items;
+      if (!Array.isArray(items)) throw new Error('Invalid format');
+
+      let imported = 0;
+      for (const item of items) {
+        /* تحقق دقيق من بنية كل عنصر مستورد */
+        if (!item || typeof item.id !== 'string' || !item.id.trim()) continue;
+        if (typeof item.title !== 'string' || !item.title.trim()) continue;
+
+        const rawVersions = Array.isArray(item.versions) ? item.versions : [];
+        const versions = rawVersions
+          .filter(v => v && typeof v.content === 'string')
+          .map((v, i) => ({
+            version: Number.isFinite(v.version) ? v.version : i + 1,
+            content: v.content,
+            notes: typeof v.notes === 'string' ? v.notes : '',
+            createdAt: Number.isFinite(v.createdAt) ? v.createdAt : Date.now()
+          }));
+        if (versions.length === 0) continue;
+
+        await dbPut({
+          id: item.id,
+          title: item.title,
+          category: typeof item.category === 'string' ? item.category : 'عمل',
+          model: typeof item.model === 'string' ? item.model : '',
+          tags: Array.isArray(item.tags) ? item.tags.filter(t => typeof t === 'string') : [],
+          score: Number.isFinite(item.score) ? item.score : 0,
+          pinned: Boolean(item.pinned),
+          updatedAt: Number.isFinite(item.updatedAt) ? item.updatedAt : Date.now(),
+          versions
+        });
+        imported++;
+      }
+
+      await refreshData();
+      showToast(`تم استيراد ${imported} قالب بنجاح`);
+    } catch {
+      showToast('فشل الاستيراد: تحقق من الملف أو كلمة المرور', true);
+    }
+    event.target.value = '';
+  }
+
+  async function clearAllData() {
+    if (!confirm('هل أنت متأكد من مسح جميع القوالب والإصدارات نهائياً؟')) return;
+    await dbClear();
+    await refreshData();
+    showToast('تم مسح البيانات');
+  }
+
+  /* ---------- Bootstrap ---------- */
+  (async function init() {
+    try {
+      db = await openDB();
+      allPrompts = await dbGetAll();
+      if (allPrompts.length === 0) {
+        await seedSamples();
+      } else {
+        renderVault();
+        populateLabSelect();
+      }
+    } catch (err) {
+      document.getElementById('dbStatus').textContent = 'تعذر فتح IndexedDB';
+      showToast('تعذر تشغيل قاعدة البيانات المحلية', true);
+    }
+  })();
+</script>
+</body>
+</html>
