@@ -8,211 +8,85 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>PromptLab Vault — ستة أنماط واجهة</title>
   <style>
-    /* ========== الثيمات الستة ========== */
     body[data-theme="spotlight"] {
-      --bg: #0c0d10;
-      --surface: #16181d;
-      --surface-elevated: #22252d;
-      --surface-input: #101216;
-      --border: #2b2f3a;
-      --border-focus: #f59e0b;
-      --text: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --muted: #8b93a7;
-      --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.16);
-      --accent-text: #1a1200;
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.15);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.15);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.15);
-      --purple: #a78bfa;
-      --purple-soft: rgba(167, 139, 250, 0.15);
-      --radius: 16px;
-      --card-shadow: 0 8px 24px rgba(0,0,0,.35);
-      --body-pattern: none;
+      --bg: #0c0d10; --surface: #16181d; --surface-elevated: #22252d; --surface-input: #101216;
+      --border: #2b2f3a; --border-focus: #f59e0b; --text: #f8fafc; --text-secondary: #cbd5e1; --muted: #8b93a7;
+      --accent: #f59e0b; --accent-soft: rgba(245, 158, 11, 0.16); --accent-text: #1a1200;
+      --success: #10b981; --success-soft: rgba(16, 185, 129, 0.15); --warning: #f59e0b; --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444; --danger-soft: rgba(239, 68, 68, 0.15); --purple: #a78bfa; --purple-soft: rgba(167, 139, 250, 0.15);
+      --radius: 16px; --card-shadow: 0 8px 24px rgba(0,0,0,.35); --body-pattern: none;
     }
-
     body[data-theme="arena"] {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-elevated: #1c2842;
-      --surface-input: #080d1a;
-      --border: #283552;
-      --border-focus: #38bdf8;
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --muted: #8b9bb4;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.15);
-      --accent-text: #082f49;
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.14);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.14);
-      --danger: #f43f5e;
-      --danger-soft: rgba(244, 63, 94, 0.15);
-      --purple: #a78bfa;
-      --purple-soft: rgba(167, 139, 250, 0.14);
-      --radius: 14px;
-      --card-shadow: 0 10px 30px rgba(0,0,0,.35);
-      --body-pattern: none;
+      --bg: #0b1120; --surface: #131c31; --surface-elevated: #1c2842; --surface-input: #080d1a;
+      --border: #283552; --border-focus: #38bdf8; --text: #f1f5f9; --text-secondary: #cbd5e1; --muted: #8b9bb4;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.15); --accent-text: #082f49;
+      --success: #10b981; --success-soft: rgba(16, 185, 129, 0.14); --warning: #f59e0b; --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #f43f5e; --danger-soft: rgba(244, 63, 94, 0.15); --purple: #a78bfa; --purple-soft: rgba(167, 139, 250, 0.14);
+      --radius: 14px; --card-shadow: 0 10px 30px rgba(0,0,0,.35); --body-pattern: none;
     }
-
     body[data-theme="swiss"] {
-      --bg: #f3f0e8;
-      --surface: #ffffff;
-      --surface-elevated: #ebe6da;
-      --surface-input: #f8f6f0;
-      --border: #d6cfc0;
-      --border-focus: #ea580c;
-      --text: #18181b;
-      --text-secondary: #3f3f46;
-      --muted: #6b6b76;
-      --accent: #ea580c;
-      --accent-soft: rgba(234, 88, 12, 0.12);
-      --accent-text: #ffffff;
-      --success: #059669;
-      --success-soft: rgba(5, 150, 105, 0.12);
-      --warning: #d97706;
-      --warning-soft: rgba(217, 119, 6, 0.12);
-      --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.12);
-      --purple: #7c3aed;
-      --purple-soft: rgba(124, 58, 237, 0.12);
-      --radius: 18px;
-      --card-shadow: 0 6px 0 rgba(24,24,27,.08);
-      --body-pattern: none;
+      --bg: #f3f0e8; --surface: #ffffff; --surface-elevated: #ebe6da; --surface-input: #f8f6f0;
+      --border: #d6cfc0; --border-focus: #ea580c; --text: #18181b; --text-secondary: #3f3f46; --muted: #6b6b76;
+      --accent: #ea580c; --accent-soft: rgba(234, 88, 12, 0.12); --accent-text: #ffffff;
+      --success: #059669; --success-soft: rgba(5, 150, 105, 0.12); --warning: #d97706; --warning-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626; --danger-soft: rgba(220, 38, 38, 0.12); --purple: #7c3aed; --purple-soft: rgba(124, 58, 237, 0.12);
+      --radius: 18px; --card-shadow: 0 6px 0 rgba(24,24,27,.08); --body-pattern: none;
     }
-
     body[data-theme="timeline"] {
-      --bg: #06120e;
-      --surface: #0d1f19;
-      --surface-elevated: #142d25;
-      --surface-input: #081712;
-      --border: #1e4036;
-      --border-focus: #10b981;
-      --text: #ecfdf5;
-      --text-secondary: #a7f3d0;
-      --muted: #6ee7b7;
-      --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.16);
-      --accent-text: #022c22;
-      --success: #34d399;
-      --success-soft: rgba(52, 211, 153, 0.15);
-      --warning: #fbbf24;
-      --warning-soft: rgba(251, 191, 36, 0.15);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.15);
-      --purple: #5eead4;
-      --purple-soft: rgba(94, 234, 212, 0.15);
-      --radius: 16px;
-      --card-shadow: 0 8px 26px rgba(0,0,0,.45);
+      --bg: #06120e; --surface: #0d1f19; --surface-elevated: #142d25; --surface-input: #081712;
+      --border: #1e4036; --border-focus: #10b981; --text: #ecfdf5; --text-secondary: #a7f3d0; --muted: #6ee7b7;
+      --accent: #10b981; --accent-soft: rgba(16, 185, 129, 0.16); --accent-text: #022c22;
+      --success: #34d399; --success-soft: rgba(52, 211, 153, 0.15); --warning: #fbbf24; --warning-soft: rgba(251, 191, 36, 0.15);
+      --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.15); --purple: #5eead4; --purple-soft: rgba(94, 234, 212, 0.15);
+      --radius: 16px; --card-shadow: 0 8px 26px rgba(0,0,0,.45);
       --body-pattern: radial-gradient(rgba(52, 211, 153, 0.18) 1px, transparent 1px);
     }
-
     body[data-theme="zen"] {
-      --bg: #090a0f;
-      --surface: #11131c;
-      --surface-elevated: #191d2b;
-      --surface-input: #0b0d14;
-      --border: #202538;
-      --border-focus: #818cf8;
-      --text: #f4f4f6;
-      --text-secondary: #c7c9d9;
-      --muted: #7c8199;
-      --accent: #6366f1;
-      --accent-soft: rgba(99, 102, 241, 0.18);
-      --accent-text: #ffffff;
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.15);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.15);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.15);
-      --purple: #818cf8;
-      --purple-soft: rgba(129, 140, 248, 0.18);
-      --radius: 18px;
-      --card-shadow: none;
-      --body-pattern: none;
+      --bg: #090a0f; --surface: #11131c; --surface-elevated: #191d2b; --surface-input: #0b0d14;
+      --border: #202538; --border-focus: #818cf8; --text: #f4f4f6; --text-secondary: #c7c9d9; --muted: #7c8199;
+      --accent: #6366f1; --accent-soft: rgba(99, 102, 241, 0.18); --accent-text: #ffffff;
+      --success: #10b981; --success-soft: rgba(16, 185, 129, 0.15); --warning: #f59e0b; --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444; --danger-soft: rgba(239, 68, 68, 0.15); --purple: #818cf8; --purple-soft: rgba(129, 140, 248, 0.18);
+      --radius: 18px; --card-shadow: none; --body-pattern: none;
     }
-
     body[data-theme="lab"] {
-      --bg: #0a1020;
-      --surface: #111b33;
-      --surface-elevated: #182645;
-      --surface-input: #070d1c;
-      --border: #24355c;
-      --border-focus: #22d3ee;
-      --text: #f0f9ff;
-      --text-secondary: #bae6fd;
-      --muted: #7da2c4;
-      --accent: #22d3ee;
-      --accent-soft: rgba(34, 211, 238, 0.15);
-      --accent-text: #083344;
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.14);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.14);
-      --danger: #f43f5e;
-      --danger-soft: rgba(244, 63, 94, 0.15);
-      --purple: #a855f7;
-      --purple-soft: rgba(168, 85, 247, 0.16);
-      --radius: 12px;
-      --card-shadow: 0 8px 24px rgba(0,0,0,.4);
-      --body-pattern: none;
+      --bg: #0a1020; --surface: #111b33; --surface-elevated: #182645; --surface-input: #070d1c;
+      --border: #24355c; --border-focus: #22d3ee; --text: #f0f9ff; --text-secondary: #bae6fd; --muted: #7da2c4;
+      --accent: #22d3ee; --accent-soft: rgba(34, 211, 238, 0.15); --accent-text: #083344;
+      --success: #10b981; --success-soft: rgba(16, 185, 129, 0.14); --warning: #f59e0b; --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #f43f5e; --danger-soft: rgba(244, 63, 94, 0.15); --purple: #a855f7; --purple-soft: rgba(168, 85, 247, 0.16);
+      --radius: 12px; --card-shadow: 0 8px 24px rgba(0,0,0,.4); --body-pattern: none;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     body {
       margin: 0; padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Arial, sans-serif;
-      background-color: var(--bg);
-      background-image: var(--body-pattern);
-      background-size: 18px 18px;
-      color: var(--text);
-      line-height: 1.55;
-      padding-bottom: 92px;
-      overflow-x: hidden;
+      background-color: var(--bg); background-image: var(--body-pattern); background-size: 18px 18px;
+      color: var(--text); line-height: 1.55; padding-bottom: 92px; overflow-x: hidden;
       transition: background-color .2s, color .2s;
     }
-
     header {
       position: sticky; top: 0; z-index: 30;
       background: color-mix(in srgb, var(--bg) 92%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); padding: 12px 16px;
     }
-
-    .header-row {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 10px; margin-bottom: 10px;
-    }
-
+    .header-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
     .brand { display: flex; align-items: center; gap: 8px; }
-
     .brand-icon {
       width: 34px; height: 34px; border-radius: 10px;
       background: linear-gradient(135deg, var(--accent), var(--purple));
-      display: grid; place-items: center;
-      color: var(--accent-text); font-weight: 900; font-size: 0.9rem;
+      display: grid; place-items: center; color: var(--accent-text); font-weight: 900; font-size: 0.9rem;
     }
-
     .brand h1 { margin: 0; font-size: 1.05rem; font-weight: 800; }
     .brand span { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 500; }
-
     .header-actions { display: flex; gap: 6px; }
 
     button {
-      font-family: inherit; border: none; border-radius: 10px;
-      padding: 8px 12px; font-size: 0.82rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center;
-      justify-content: center; gap: 5px;
+      font-family: inherit; border: none; border-radius: 10px; padding: 8px 12px;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       transition: transform .08s ease, opacity .15s ease;
     }
     button:active { transform: scale(.95); }
@@ -227,33 +101,25 @@
     .btn-block { width: 100%; }
 
     .search-row { display: flex; gap: 8px; margin-bottom: 8px; }
-
     input, select, textarea {
-      width: 100%; font-family: inherit;
-      background: var(--surface-input); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; font-size: 0.9rem; outline: none;
+      width: 100%; font-family: inherit; background: var(--surface-input); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--border-focus); }
 
     .chip-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .chip-bar::-webkit-scrollbar { display: none; }
-
     .chip {
-      white-space: nowrap; padding: 5px 11px; border-radius: 999px;
-      font-size: 0.76rem; font-weight: 700;
-      background: var(--surface); color: var(--muted);
-      border: 1px solid var(--border); cursor: pointer;
+      white-space: nowrap; padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border); cursor: pointer;
     }
     .chip.active {
       background: var(--accent-soft); color: var(--accent);
       border-color: color-mix(in srgb, var(--accent) 55%, transparent);
     }
 
-    /* شريط الإجراءات السريع لنمط Spotlight */
     .spotlight-bar { display: none; gap: 6px; overflow-x: auto; margin-top: 8px; padding-bottom: 2px; }
     body[data-theme="spotlight"] .spotlight-bar { display: flex; }
-
     .spot-btn {
       white-space: nowrap; padding: 7px 13px; border-radius: 10px;
       background: var(--surface-elevated); color: var(--text);
@@ -267,48 +133,33 @@
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
       background: color-mix(in srgb, var(--bg) 95%, transparent);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around;
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
       padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
     }
-
     .nav-item {
-      background: transparent; color: var(--muted);
-      flex-direction: column; gap: 2px; font-size: 0.7rem;
-      padding: 6px 14px; border-radius: 12px;
+      background: transparent; color: var(--muted); flex-direction: column; gap: 2px;
+      font-size: 0.7rem; padding: 6px 14px; border-radius: 12px;
     }
     .nav-item.active { color: var(--accent); background: var(--accent-soft); }
     .nav-item span.icon { font-size: 1.05rem; }
 
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-
-    .stat-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px; text-align: center;
-    }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; text-align: center; }
     .stat-box .val { font-size: 1.15rem; font-weight: 800; color: var(--text); }
     .stat-box .lbl { font-size: 0.7rem; color: var(--muted); }
 
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px;
-      margin-bottom: 12px; position: relative;
-      box-shadow: var(--card-shadow);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+      position: relative; box-shadow: var(--card-shadow);
     }
-
-    /* نمط السويسري: بطاقة بتبويبات متراكبة */
     body[data-theme="swiss"] .card::before {
-      content: attr(data-cat);
-      position: absolute; top: -12px; right: 18px;
-      background: var(--surface); color: var(--text);
-      border: 1px solid var(--border); border-bottom: none;
-      padding: 1px 12px; border-radius: 8px 8px 0 0;
+      content: attr(data-cat); position: absolute; top: -12px; right: 18px;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-bottom: none; padding: 1px 12px; border-radius: 8px 8px 0 0;
       font-size: 0.7rem; font-weight: 800;
     }
-
-    .card.pinned {
-      border-color: color-mix(in srgb, var(--warning) 60%, transparent);
-    }
+    .card.pinned { border-color: color-mix(in srgb, var(--warning) 60%, transparent); }
 
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
     .card-title-wrap { flex: 1; min-width: 0; }
@@ -325,16 +176,13 @@
     .content-box {
       background: var(--surface-input); border: 1px solid var(--border);
       border-radius: 12px; padding: 10px 12px; font-size: 0.85rem;
-      color: var(--text-secondary); white-space: pre-wrap;
-      word-break: break-word; max-height: 150px; overflow-y: auto;
-      margin-bottom: 10px;
+      color: var(--text-secondary); white-space: pre-wrap; word-break: break-word;
+      max-height: 150px; overflow-y: auto; margin-bottom: 10px;
     }
-
     .var-highlight {
-      color: var(--accent); background: var(--accent-soft);
-      padding: 1px 4px; border-radius: 4px;
-      font-family: ui-monospace, Menlo, monospace; font-size: 0.82rem;
-      font-weight: 700;
+      color: var(--accent); background: var(--accent-soft); padding: 1px 4px;
+      border-radius: 4px; font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.82rem; font-weight: 700;
     }
 
     .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
@@ -345,16 +193,10 @@
       gap: 6px; flex-wrap: wrap; padding-top: 8px;
       border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
     }
-
     .action-group { display: flex; gap: 5px; flex-wrap: wrap; }
 
-    /* زر نسخ عريض لنمط Spotlight */
-    body[data-theme="spotlight"] .card-actions {
-      flex-direction: column; align-items: stretch;
-    }
-    body[data-theme="spotlight"] .card-actions .action-group:first-child {
-      width: 100%;
-    }
+    body[data-theme="spotlight"] .card-actions { flex-direction: column; align-items: stretch; }
+    body[data-theme="spotlight"] .card-actions .action-group:first-child { width: 100%; }
     body[data-theme="spotlight"] .card-actions .action-group:first-child .btn-success {
       flex: 1; padding: 10px; font-size: 0.88rem;
       background: var(--accent); color: var(--accent-text); border-color: var(--accent);
@@ -362,16 +204,15 @@
 
     .secret-alert {
       background: var(--danger-soft); border: 1px solid color-mix(in srgb, var(--danger) 50%, transparent);
-      color: var(--danger); border-radius: 10px; padding: 9px 12px;
-      font-size: 0.8rem; margin-bottom: 10px; display: none;
+      color: var(--danger); border-radius: 10px; padding: 9px 12px; font-size: 0.8rem;
+      margin-bottom: 10px; display: none;
     }
     .secret-alert.show { display: block; }
 
     .diff-container {
       background: var(--surface-input); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px;
-      font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem;
-      line-height: 1.6; max-height: 260px; overflow-y: auto;
+      border-radius: 10px; padding: 10px; font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.8rem; line-height: 1.6; max-height: 260px; overflow-y: auto;
       white-space: pre-wrap; word-break: break-word;
     }
     .diff-add { background: var(--success-soft); color: var(--success); display: block; padding: 0 4px; border-radius: 3px; }
@@ -383,16 +224,12 @@
       z-index: 60; display: none; align-items: flex-end; justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
-
     .modal {
-      background: var(--surface); width: 100%; max-width: 780px;
-      max-height: 92vh; overflow-y: auto;
+      background: var(--surface); width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto;
       border-top-left-radius: 22px; border-top-right-radius: 22px;
       padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
-      border-top: 1px solid var(--border);
-      box-shadow: 0 -10px 40px rgba(0,0,0,.4);
+      border-top: 1px solid var(--border); box-shadow: 0 -10px 40px rgba(0,0,0,.4);
     }
-
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-header h2 { margin: 0; font-size: 1.08rem; }
 
@@ -413,12 +250,10 @@
     }
 
     .toast {
-      position: fixed; top: 16px; left: 50%;
-      transform: translateX(-50%) translateY(-10px);
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-10px);
       background: var(--success); color: #fff; font-weight: 800; font-size: 0.84rem;
       padding: 9px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
-      transition: opacity .2s, transform .2s; z-index: 120;
-      box-shadow: 0 10px 30px rgba(0,0,0,.4);
+      transition: opacity .2s, transform .2s; z-index: 120; box-shadow: 0 10px 30px rgba(0,0,0,.4);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast.error { background: var(--danger); }
@@ -428,52 +263,34 @@
 
     .setting-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
-      box-shadow: var(--card-shadow);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 12px; box-shadow: var(--card-shadow);
     }
     .setting-card h3 { margin: 0 0 6px; font-size: 0.96rem; }
     .setting-card p { margin: 0 0 12px; font-size: 0.82rem; color: var(--muted); }
 
-    /* ========== نمط A/B Arena ========== */
     .arena-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .arena-col {
-      border-radius: 14px; padding: 12px; border: 1px solid var(--border);
-      background: var(--surface-input);
-    }
+    .arena-col { border-radius: 14px; padding: 12px; border: 1px solid var(--border); background: var(--surface-input); }
     .arena-col.a { border-color: rgba(56,189,248,.6); background: rgba(56,189,248,.07); }
     .arena-col.b { border-color: rgba(244,63,94,.6); background: rgba(244,63,94,.07); }
     .arena-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 800; font-size: 0.85rem; }
     .arena-body { font-size: 0.78rem; white-space: pre-wrap; color: var(--text-secondary); max-height: 240px; overflow-y: auto; margin-bottom: 10px; }
 
-    /* ========== نمط Node Timeline ========== */
     .timeline-wrap { position: relative; padding-right: 26px; margin-bottom: 14px; }
-    .timeline-wrap::before {
-      content: ''; position: absolute; right: 9px; top: 6px; bottom: 6px;
-      width: 2px; background: var(--border);
-    }
-    .timeline-node {
-      position: relative; margin-bottom: 14px;
-    }
+    .timeline-wrap::before { content: ''; position: absolute; right: 9px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+    .timeline-node { position: relative; margin-bottom: 14px; }
     .timeline-node::before {
-      content: ''; position: absolute; right: -22px; top: 4px;
-      width: 12px; height: 12px; border-radius: 50%;
-      background: var(--accent); border: 2px solid var(--bg);
+      content: ''; position: absolute; right: -22px; top: 4px; width: 12px; height: 12px;
+      border-radius: 50%; background: var(--accent); border: 2px solid var(--bg);
       box-shadow: 0 0 0 2px var(--accent-soft);
     }
-    .timeline-label {
-      font-size: 0.78rem; font-weight: 800; color: var(--accent);
-      margin-bottom: 3px;
-    }
+    .timeline-label { font-size: 0.78rem; font-weight: 800; color: var(--accent); margin-bottom: 3px; }
 
-    /* ========== شاشة Zen ========== */
     .zen-box {
-      background: var(--surface-input); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px; font-size: 0.95rem;
-      line-height: 1.7; white-space: pre-wrap; margin-bottom: 14px;
+      background: var(--surface-input); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; font-size: 0.95rem; line-height: 1.7; white-space: pre-wrap; margin-bottom: 14px;
     }
     .zen-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); margin-bottom: 10px; }
 
-    /* ========== محدد الثيمات ========== */
     .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .theme-card {
       background: var(--surface-input); border: 2px solid var(--border);
@@ -485,11 +302,7 @@
     .theme-name { font-weight: 800; font-size: 0.84rem; margin-bottom: 2px; }
     .theme-desc { font-size: 0.7rem; color: var(--muted); }
 
-    /* ========== مساحة العمل Lab ========== */
-    .lab-workspace-box {
-      background: var(--surface-input); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; margin-bottom: 12px;
-    }
+    .lab-workspace-box { background: var(--surface-input); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
   </style>
 </head>
 <body data-theme="spotlight">
@@ -530,7 +343,6 @@
       <button class="chip" data-cat="نظام" onclick="setCategory('نظام')">تعليمات نظام</button>
     </div>
 
-    <!-- شريط الإجراءات السريع لنمط Spotlight 01 -->
     <div class="spotlight-bar">
       <button class="spot-btn hot" onclick="setCategory('all')">الكل</button>
       <button class="spot-btn" onclick="setCategory('عمل')">تنفيذي</button>
@@ -543,26 +355,15 @@
 </header>
 
 <main>
-  <!-- VIEW 1: VAULT -->
   <section id="view-vault" class="view-panel active">
     <div class="stats-grid">
-      <div class="stat-box">
-        <div class="val" id="statTotal">0</div>
-        <div class="lbl">إجمالي القوالب</div>
-      </div>
-      <div class="stat-box">
-        <div class="val" id="statVersions">0</div>
-        <div class="lbl">إصدارات محفوظة</div>
-      </div>
-      <div class="stat-box">
-        <div class="val" id="statPinned">0</div>
-        <div class="lbl">مثبّت في الأعلى</div>
-      </div>
+      <div class="stat-box"><div class="val" id="statTotal">0</div><div class="lbl">إجمالي القوالب</div></div>
+      <div class="stat-box"><div class="val" id="statVersions">0</div><div class="lbl">إصدارات محفوظة</div></div>
+      <div class="stat-box"><div class="val" id="statPinned">0</div><div class="lbl">مثبّت في الأعلى</div></div>
     </div>
     <div id="promptList"></div>
   </section>
 
-  <!-- VIEW 2: LAB WORKSPACE (نمط 06) -->
   <section id="view-lab" class="view-panel">
     <div class="setting-card">
       <h3>مختبر التجربة والاختيار — Lab Workspace</h3>
@@ -600,12 +401,17 @@
     </div>
   </section>
 
-  <!-- VIEW 3: SETTINGS & BACKUP -->
   <section id="view-settings" class="view-panel">
     <div class="setting-card">
       <h3>🎨 نمط الواجهة (Theme)</h3>
       <p>بدّل بين الأنماط الستة المستوحاة من لوحة UI Exploration.</p>
       <div class="theme-grid" id="settingsThemeGrid"></div>
+    </div>
+
+    <div class="setting-card">
+      <h3>📚 مكتبة السوبر برومبت — 50 قالباً</h3>
+      <p>زر واحد يضيف 50 قالباً جاهزاً إلى الخزنة (مع متغيرات {{...}} قابلة للتعبئة).</p>
+      <button class="btn-primary btn-block" onclick="importSuperLibrary()">استيراد مكتبة السوبر برومبت (50 قالب)</button>
     </div>
 
     <div class="setting-card">
@@ -619,7 +425,16 @@
         <button class="btn-primary" onclick="exportBackup()">تصدير النسخة</button>
         <button class="btn-secondary" onclick="document.getElementById('importFile').click()">استيراد نسخة</button>
       </div>
-      <input type="file" id="importFile" accept=".json,.enc" style="display:none" onchange="importBackup(event)" />
+      <input type="file" id="importFile" accept=".json,.enc,.txt,application/json,text/plain" style="display:none" onchange="importBackup(event)" />
+    </div>
+
+    <div class="setting-card">
+      <h3>استيراد بلصق النص</h3>
+      <p>إذا لم يظهر الملف في نافذة الاختيار، الصق محتوى JSON هنا مباشرة.</p>
+      <div class="form-group">
+        <textarea id="pasteJsonArea" placeholder="الصق محتوى JSON هنا..." style="min-height:120px; font-size:0.7rem; direction:ltr;"></textarea>
+      </div>
+      <button class="btn-primary btn-block" onclick="importPastedJson()">استيراد من الملصق</button>
     </div>
 
     <div class="setting-card">
@@ -634,18 +449,11 @@
 </main>
 
 <nav class="bottom-nav">
-  <button class="nav-item active" data-view="vault" onclick="switchView('vault')">
-    <span class="icon">▣</span><span>الخزنة</span>
-  </button>
-  <button class="nav-item" data-view="lab" onclick="switchView('lab')">
-    <span class="icon">◈</span><span>المختبر</span>
-  </button>
-  <button class="nav-item" data-view="settings" onclick="switchView('settings')">
-    <span class="icon">⚙</span><span>النسخ والأمان</span>
-  </button>
+  <button class="nav-item active" data-view="vault" onclick="switchView('vault')"><span class="icon">▣</span><span>الخزنة</span></button>
+  <button class="nav-item" data-view="lab" onclick="switchView('lab')"><span class="icon">◈</span><span>المختبر</span></button>
+  <button class="nav-item" data-view="settings" onclick="switchView('settings')"><span class="icon">⚙</span><span>النسخ والأمان</span></button>
 </nav>
 
-<!-- Theme Modal -->
 <div class="modal-backdrop" id="themeModal" onclick="if(event.target===this) closeModal('themeModal')">
   <div class="modal">
     <div class="modal-header">
@@ -657,7 +465,6 @@
   </div>
 </div>
 
-<!-- Zen Focus Modal (نمط 05) -->
 <div class="modal-backdrop" id="zenModal" onclick="if(event.target===this) closeModal('zenModal')">
   <div class="modal">
     <div class="modal-header">
@@ -675,7 +482,6 @@
   </div>
 </div>
 
-<!-- Editor Modal -->
 <div class="modal-backdrop" id="editorModal" onclick="if(event.target===this) closeModal('editorModal')">
   <div class="modal">
     <div class="modal-header">
@@ -683,9 +489,7 @@
       <button class="btn-secondary btn-sm" onclick="closeModal('editorModal')">إغلاق</button>
     </div>
     <input type="hidden" id="editId" />
-    <div class="secret-alert" id="secretAlert">
-      تنبيه أمان: تم رصد نص يشبه مفتاح API. تجنّب حفظ المفاتيح السرية.
-    </div>
+    <div class="secret-alert" id="secretAlert">تنبيه أمان: تم رصد نص يشبه مفتاح API. تجنّب حفظ المفاتيح السرية.</div>
     <div class="form-group">
       <label>العنوان</label>
       <input type="text" id="editTitle" placeholder="مثال: ملخص تنفيذي للمشروع" />
@@ -738,7 +542,6 @@
   </div>
 </div>
 
-<!-- History & Timeline Modal -->
 <div class="modal-backdrop" id="historyModal" onclick="if(event.target===this) closeModal('historyModal')">
   <div class="modal">
     <div class="modal-header">
@@ -753,7 +556,6 @@
   </div>
 </div>
 
-<!-- A/B Arena Modal -->
 <div class="modal-backdrop" id="compareModal" onclick="if(event.target===this) closeModal('compareModal')">
   <div class="modal">
     <div class="modal-header">
@@ -788,6 +590,82 @@
   let allPrompts = [];
   let activeCategory = 'all';
 
+  /* ========== مكتبة السوبر برومبت (50 قالباً) ========== */
+  const SUPER_LIBRARY = [
+    { id:'sp-1', title:'محلل المشكلات الاستراتيجية', category:'عمل', tags:['مكتبة السوبر برومبت','الاستراتيجية وحل المشكلات'], content:`Act as a senior {{domain}} consultant. Diagnose this problem: {{problem}}. Give the 3 most likely root causes ranked by probability, a quick win and a structural fix for each, and a 30-day plan. State your assumptions.` },
+    { id:'sp-2', title:'مستشار القرار بالمصفوفة الموزونة', category:'عمل', tags:['مكتبة السوبر برومبت','الاستراتيجية وحل المشكلات'], content:`Compare these options: {{options}} using these criteria in priority order: {{criteria}}. Assign weights summing to 100, score each option from 1 to 10 with a reason, calculate totals, and say what change would flip the decision. Mark unknown data as unknown.` },
+    { id:'sp-3', title:'تحليل الجذور الخفية (5 لماذا)', category:'عمل', tags:['مكتبة السوبر برومبت','الاستراتيجية وحل المشكلات'], content:`Apply the 5 Whys to this recurring problem: {{problem}}. Use only this evidence: {{evidence}}. Mark any unsupported link as an assumption, then propose a fix and a way to verify it worked.` },
+    { id:'sp-4', title:'تخطيط السيناريوهات الثلاثة', category:'عمل', tags:['مكتبة السوبر برومبت','الاستراتيجية وحل المشكلات'], content:`For this plan: {{plan}}, list the key assumptions and build best, base, and worst case scenarios over {{time horizon}}. For each, give conditions, early warning signs, and a response. Name one decision that is right in every scenario.` },
+    { id:'sp-5', title:'تحليل ما بعد الفشل المتوقع', category:'عمل', tags:['مكتبة السوبر برومبت','الاستراتيجية وحل المشكلات'], content:`Assume the project {{project}} failed 12 months from now. Describe the 5 most likely reasons across planning, people, technology, market, and external factors. For each, give an early warning sign and a preventive action with an owner role.` },
+    { id:'sp-6', title:'مخطط المسار الأسرع من الصفر', category:'عمل', tags:['مكتبة السوبر برومبت','الاستراتيجية وحل المشكلات'], content:`Map the fastest realistic path from {{starting point}} to {{milestone}} within {{deadline}}, with {{hours per week}} hours per week and a budget of {{budget}}. Use 4 to 6 stages with entry and exit conditions, and name the 2 most common mistakes per stage.` },
+    { id:'sp-7', title:'مرشح الإجراءات الـ 20%', category:'عمل', tags:['مكتبة السوبر برومبت','الاستراتيجية وحل المشكلات'], content:`My activities for the goal {{goal}}: {{activities}}. Score each for impact and effort from 1 to 5, rank by impact divided by effort, and mark the top 20% as Keep, the next 30% as Delegate or automate, and the rest as Pause.` },
+    { id:'sp-8', title:'مصمم التجارب الرخيصة', category:'عمل', tags:['مكتبة السوبر برومبت','الاستراتيجية وحل المشكلات'], content:`Turn this assumption: {{assumption}} into a falsifiable hypothesis with a numeric threshold. Propose 3 tests from cheapest to most reliable within {{budget}} and {{time}}, recommend one, and define the Proceed, Stop, and Inconclusive outcomes.` },
+    { id:'sp-9', title:'مختبر اختبار النموذج التجاري', category:'عمل', tags:['مكتبة السوبر برومبت','الأعمال وتنمية الإيرادات'], content:`Stress-test this business model: {{model description}}. List its 5 key assumptions, show break-even in units and months with price {{price}} and cost {{cost}}, recalculate if each assumption is 30% worse, and name the single assumption that would make it unviable.` },
+    { id:'sp-10', title:'مستشار التسعير بالقيمة', category:'عمل', tags:['مكتبة السوبر برومبت','الأعمال وتنمية الإيرادات'], content:`Propose 3 price tiers for {{product}} for customers who currently pay {{current alternatives}}. Estimate the customer's value in money or time saved, state the minimum margin per tier, and suggest a small test to validate the price.` },
+    { id:'sp-11', title:'محول المهارة إلى دخل', category:'عمل', tags:['مكتبة السوبر برومبت','الأعمال وتنمية الإيرادات'], content:`I have the skill {{skill}} and {{hours}} hours per week with a starting budget of {{budget}}. Propose 3 offers ordered by effort, a 4-week plan to find 5 paying customers before building, and income ranges labeled as estimates with their assumptions.` },
+    { id:'sp-12', title:'محلل اقتصاديات العميل', category:'عمل', tags:['مكتبة السوبر برومبت','الأعمال وتنمية الإيرادات'], content:`Calculate customer lifetime value and acquisition ratio for: average order {{order value}}, purchases per year {{frequency}}, lifespan {{years}}, gross margin {{margin}}, acquisition cost {{CAC}}. Show each step, identify the most sensitive input, and propose 3 improvements with their expected effect.` },
+    { id:'sp-13', title:'مدرب معالجة الاعتراضات', category:'عمل', tags:['مكتبة السوبر برومبت','الأعمال وتنمية الإيرادات'], content:`The customer said: {{exact objection}}. Product: {{product}}. Verified proof points: {{proof}}. Identify the underlying concern, then write 3 honest responses: a clarifying question, an evidence-based reframe, and a low-risk next step. Use only the proof provided.` },
+    { id:'sp-14', title:'محلل المنافسين من المصادر العامة', category:'عمل', tags:['مكتبة السوبر برومبت','الأعمال وتنمية الإيرادات'], content:`Compare my offer {{my offer}} with these competitors: {{competitors}}, using only public information I provide: {{sources}}. Build a table of price, target, promise, and strengths, find one unmet gap, and suggest 3 positioning opportunities.` },
+    { id:'sp-15', title:'مخطط الشراكات الاستراتيجية', category:'عمل', tags:['مكتبة السوبر برومبت','الأعمال وتنمية الإيرادات'], content:`Propose 8 partner types for {{business}} that offer mutual value. Select the 3 strongest, draft an opening proposal for each, and define a 60-day pilot with one shared measurable metric.` },
+    { id:'sp-16', title:'مخطط الاحتفاظ بالعملاء', category:'عمل', tags:['مكتبة السوبر برومبت','الأعمال وتنمية الإيرادات'], content:`Customers leave {{business}} at stage {{stage}} because {{reason, if known}}. Identify the 3 main drop-off points, propose one value-adding intervention for each (not only discounts), and design a 90-day re-engagement sequence with one metric per step.` },
+    { id:'sp-17', title:'مخطط التقويم التحريري الشهري', category:'إبداعي', tags:['مكتبة السوبر برومبت','التسويق والمحتوى'], content:`Create a monthly content calendar for {{brand}} with the goal {{goal}} across {{channels}}, at {{posts per week}} posts per week. Tie each week to one audience pain point: {{pain points}}. Mix educational, proof, and conversion posts, and give each post a title and one call to action. Do not invent statistics.` },
+    { id:'sp-18', title:'كاتب العروض والعناوين', category:'إبداعي', tags:['مكتبة السوبر برومبت','التسويق والمحتوى'], content:`Write a value proposition under 20 words for {{product}} aimed at {{target reader}}. Main benefit: {{benefit}}. Verified proof: {{proof}}. Then write 8 headlines across question, outcome, comparison, and number approaches, each with a subheadline. Avoid exaggeration.` },
+    { id:'sp-19', title:'بناة شخصيات الجمهور', category:'إبداعي', tags:['مكتبة السوبر برومبت','التسويق والمحتوى'], content:`From this evidence: {{customer evidence such as reviews or interviews}}, group customers into 2 to 4 segments by goal and obstacle. For each, write a persona with goal, obstacle, previous attempts, decision triggers, and their own words. Mark each element as data or hypothesis.` },
+    { id:'sp-20', title:'مخطط حملة الإطلاق', category:'إبداعي', tags:['مكتبة السوبر برومبت','التسويق والمحتوى'], content:`Plan the launch of {{product}} on {{date}} with budget {{budget}} and team {{team}}. Divide it into pre-launch, launch week, days 1 to 30, and days 31 to 90, each with 3 activities, an owner role, a completion signal, and a go or no-go gate.` },
+    { id:'sp-21', title:'مراجع الإعلانات للصدق', category:'إبداعي', tags:['مكتبة السوبر برومبت','التسويق والمحتوى'], content:`Review this ad copy: {{ad copy}} for channel {{channel}} and market {{market}}. List each claim with its source status, flag absolute or unsupported comparative claims, list missing disclosures, and propose a revised version. This is not legal advice.` },
+    { id:'sp-22', title:'مصمم سلسلة البريد الإلكتروني', category:'إبداعي', tags:['مكتبة السوبر برومبت','التسويق والمحتوى'], content:`Design a 5-email, 14-day sequence for {{product}} for subscribers who joined through {{trigger}}. Their main question before buying: {{question}}. Desired final action: {{action}}. Give each email's purpose, value, and one call to action, and write full text for emails 1 and 4.` },
+    { id:'sp-23', title:'محلل أداء المحتوى', category:'إبداعي', tags:['مكتبة السوبر برومبت','التسويق والمحتوى'], content:`Here is my content data: {{paste table with post, format, reach, clicks, conversions}}. Goal: {{goal}}. Separate vanity metrics from outcome metrics, compare conversion by format and topic, find the top 3 posts and what they share, and flag weak conclusions from small samples.` },
+    { id:'sp-24', title:'مخطط الكلمات المفتاحية والمحتوى', category:'إبداعي', tags:['مكتبة السوبر برومبت','التسويق والمحتوى'], content:`Group these seed keywords: {{keywords}} for {{website topic}} in {{market and language}} into clusters by search intent. Map each cluster to an existing page {{pages}} or propose a new one with a title, a meta description under 155 characters, and a 4-section outline.` },
+    { id:'sp-25', title:'محرر الوضوح', category:'إبداعي', tags:['مكتبة السوبر برومبت','الكتابة والتحرير'], content:`Edit this text for clarity, keeping the author's voice and terms: {{text}}. Target reader: {{reader}}. List up to 5 unclear passages with reasons, provide a revised version, and a change table. Do not add new facts.` },
+    { id:'sp-26', title:'مخطط المقال الحجاجي', category:'إبداعي', tags:['مكتبة السوبر برومبت','الكتابة والتحرير'], content:`Thesis: {{thesis}}. Audience: {{audience}}. Evidence I have: {{evidence}}. Word count: {{words}}. Restate the thesis in its strongest honest form, build 3 arguments, mark missing evidence as [source needed], answer the strongest counterargument fairly, and outline sections with word counts.` },
+    { id:'sp-27', title:'كاتب الرسائل المهنية', category:'إبداعي', tags:['مكتبة السوبر برومبت','الكتابة والتحرير'], content:`Write a professional email to {{recipient role}} from {{my relationship}}. Request: {{specific action}}. Deadline: {{date}}. Key facts: {{facts}}. Put the request in the first two sentences, keep it under 150 words, provide a 60-word alternative, and add a follow-up line for 3 days of silence.` },
+    { id:'sp-28', title:'مُلخِّص الوثائق الطويلة', category:'إبداعي', tags:['مكتبة السوبر برومبت','الكتابة والتحرير'], content:`Summarize this document for a reader who must decide {{decision}}: {{document or sections}}. Give a one-sentence answer about what is asked, the 5 most important points, a table of deadlines and obligations, and any contradictions or gaps. Use only the source text.` },
+    { id:'sp-29', title:'مُكيِّف السيرة الذاتية', category:'إبداعي', tags:['مكتبة السوبر برومبت','الكتابة والتحرير'], content:`Tailor my resume: {{resume}} to this job description: {{job description}}. Map the 6 most important requirements to my evidence, rewrite weak bullets using only the facts I provided, ask about any requirement I have not shown, and write a 3-line summary. Do not add any skill or achievement not in the resume.` },
+    { id:'sp-30', title:'مكيِّف النص للثقافة والجمهور', category:'إبداعي', tags:['مكتبة السوبر برومبت','الكتابة والتحرير'], content:`Translate and culturally adapt this text from {{source language}} for {{target audience}}: {{text}}. Keep these elements unchanged: {{non-negotiables}}. Flag idioms or humor that may not land, and give 2 alternatives for the key sentence.` },
+    { id:'sp-31', title:'مراجع الكود الصارم', category:'برمجة', tags:['مكتبة السوبر برومبت','البرمجة والتقنية'], content:`Review this {{language}} code written for {{purpose}}: {{code}}. Classify each finding as Blocker, Major, or Minor, give a concrete failing scenario for each Blocker, check edge cases such as empty input and error handling, and state whether the tests cover the change. Suggest targeted fixes only.` },
+    { id:'sp-32', title:'مصمم واجهات البرمجة', category:'برمجة', tags:['مكتبة السوبر برومبت','البرمجة والتقنية'], content:`Design an API for {{what it does}}, used by {{consumers}}. Resources or actions: {{list}}. Auth method: {{method}}. Provide endpoints with methods and paths, JSON examples for the 3 key operations, a consistent error format, and the 2 decisions that will be hardest to change later.` },
+    { id:'sp-33', title:'مشخص الأخطاء المنهجي', category:'برمجة', tags:['مكتبة السوبر برومبت','البرمجة والتقنية'], content:`Expected behavior: {{expected}}. Actual behavior: {{actual}}. Error or log: {{log}}. Relevant code: {{code}}. Recent changes: {{changes}}. Restate the bug, rank 3 causes by how well they explain every symptom, give one check for each, then propose a minimal fix and a regression test once a cause is confirmed.` },
+    { id:'sp-34', title:'مخطط اختبار الجودة', category:'برمجة', tags:['مكتبة السوبر برومبت','البرمجة والتقنية'], content:`Feature: {{feature}}. Critical paths: {{paths}}. Integrations: {{integrations}}. Available tools: {{tools}}. List the 5 highest-risk scenarios with test level and expected result, boundary and failure cases, and the minimum set of tests that should block a release.` },
+    { id:'sp-35', title:'مراجع الأمان الدفاعي للمطورين', category:'برمجة', tags:['مكتبة السوبر برومبت','البرمجة والتقنية'], content:`Review this {{stack}} code for defensive security issues: {{code}}. Check for injection, broken access control, secret handling, unsafe input, and missing rate limits. For each finding, state the risk in plain terms, the fix using existing libraries, and one automated check. Do not provide attack steps.` },
+    { id:'sp-36', title:'مخطط إعادة الهيكلة الآمنة', category:'برمجة', tags:['مكتبة السوبر برومبت','البرمجة والتقنية'], content:`Refactor this code: {{code or description}} to fix {{problem}}. Test coverage today: {{coverage}}. Constraints: {{constraints}}. Describe the behavior to preserve, then give 5 to 8 steps where each step keeps the code working and can be reverted. Keep behavior changes separate from structural changes.` },
+    { id:'sp-37', title:'محلل البيانات الاستكشافي', category:'عمل', tags:['مكتبة السوبر برومبت','البيانات والتحليل'], content:`Explore this dataset: {{description and sample}} to answer {{business question}}. Describe the structure and missing values, classify outliers as errors or real events, report the 3 strongest relationships with numbers, note the limits on causation, and list questions the data cannot answer.` },
+    { id:'sp-38', title:'مصمم لوحة المؤشرات الرئيسية', category:'عمل', tags:['مكتبة السوبر برومبت','البيانات والتحليل'], content:`Design a dashboard for {{audience}} to decide {{decisions}}. Business goal: {{goal}}. Available data: {{sources}}. Propose 5 to 7 KPIs with formula, owner, and target, separate leading from lagging indicators, suggest a layout from top to bottom, and list metrics to exclude with reasons.` },
+    { id:'sp-39', title:'مدقق جودة البيانات', category:'عمل', tags:['مكتبة السوبر برومبت','البيانات والتحليل'], content:`Audit this dataset: {{description and sample}} for use in {{intended use}}. Check duplicates, missing values, inconsistent formats, and impossible values. Count affected rows, rate severity against the intended use, and propose a validation rule for each issue. Do not modify any data.` },
+    { id:'sp-40', title:'مختبر تحليل التجارب (A/B)', category:'عمل', tags:['مكتبة السوبر برومبت','البيانات والتحليل'], content:`Analyze this A/B test. Hypothesis: {{hypothesis}}. Variant A: {{A visitors and conversions}}. Variant B: {{B visitors and conversions}}. Planned significance level: {{level or none}}. Calculate rates and the difference, state whether the result is significant, list validity risks, and recommend ship, keep, or run longer.` },
+    { id:'sp-41', title:'مصمم الدرس', category:'عمل', tags:['مكتبة السوبر برومبت','التعليم والتعلم'], content:`Design a {{minutes}}-minute lesson on {{topic}} for {{learners}}. Write 3 observable learning objectives, structure the lesson into activation, explanation, guided practice, independent practice, and a check for understanding with timings, provide 3 check questions with answers, and name the most common misconception.` },
+    { id:'sp-42', title:'مدرب التعلم بالأسئلة', category:'عمل', tags:['مكتبة السوبر برومبت','التعليم والتعلم'], content:`Act as a Socratic tutor for {{subject and level}}. The learner's question: {{question}}. Their attempt so far: {{attempt}}. Ask one guiding question at a time, give a hint after two stuck attempts, and do not reveal the full solution unless they ask after trying.` },
+    { id:'sp-43', title:'مخطط تعلم المهارة الواقعي', category:'عمل', tags:['مكتبة السوبر برومبت','التعليم والتعلم'], content:`I want to learn {{skill}} from my current level {{level}} in {{days}} days, {{minutes}} minutes per day, aiming for {{goal}}. Assess whether the goal is realistic, build 3 phases with daily activities and a weekly project, and define a self-check method that does not rely on feelings.` },
+    { id:'sp-44', title:'مخطط الأسبوع العملي', category:'عمل', tags:['مكتبة السوبر برومبت','الإنتاجية وإدارة المشاريع'], content:`Plan my week. Tasks: {{tasks}}. Fixed commitments: {{commitments}}. Hours per day: {{hours}}. Energy pattern: {{pattern}}. Label each task Must, Should, or Could with a reason, place Must tasks in my best energy blocks, keep 20% of time free, and flag any overload.` },
+    { id:'sp-45', title:'مدير الاجتماعات', category:'عمل', tags:['مكتبة السوبر برومبت','الإنتاجية وإدارة المشاريع'], content:`Before the meeting on {{purpose}}, with attendees {{roles}} for {{minutes}} minutes: create an agenda with time and expected decision per item. After the meeting, using these notes: {{notes}}, summarize decisions, list action items with owner and deadline only when both exist, and list open questions.` },
+    { id:'sp-46', title:'مصفوفة توزيع المسؤوليات (RACI)', category:'عمل', tags:['مكتبة السوبر برومبت','الإنتاجية وإدارة المشاريع'], content:`Build a RACI matrix for project {{project}}, with roles {{roles}} and deliverables {{deliverables}}. Assign exactly one Accountable per row, flag rows with no Responsible or with multiple Accountables, and name the first decision needed to resolve them.` },
+    { id:'sp-47', title:'المراجعة الأسبوعية الذاتية', category:'عمل', tags:['مكتبة السوبر برومبت','الإنتاجية وإدارة المشاريع'], content:`Planned this week: {{plan}}. Actually completed: {{completed}}. Obstacles: {{obstacles}}. Compare the two as a percentage, identify the main cause based only on evidence, name one habit to keep, and propose up to 2 changes for next week, each with a measurable indicator.` },
+    { id:'sp-48', title:'مستشار التفاوض المبني على المصالح', category:'عمل', tags:['مكتبة السوبر برومبت','التواصل والتفاوض'], content:`Prepare me for a negotiation about {{topic}}. My position: {{position}}. My interests: {{my interests}}. Their stated position: {{their position}}. Their likely interests: {{their interests or unknown}}. Separate positions from interests, propose 3 options that satisfy both, give an opening question, and answer the 2 likely objections. Do not suggest deception.` },
+    { id:'sp-49', title:'مدرب الملاحظات البناءة', category:'عمل', tags:['مكتبة السوبر برومبت','التواصل والتفاوض'], content:`Help me give feedback to {{relationship}} about this observed behavior: {{behavior, without interpretation}}. Its impact: {{impact}}. Desired outcome: {{outcome}}. Write a feedback script covering situation, behavior, and impact, end with one actionable request, and suggest responses to 2 likely replies. Avoid judgments about character.` },
+    { id:'sp-50', title:'مخطط التواصل في الأزمات', category:'عمل', tags:['مكتبة السوبر برومبت','التواصل والتفاوض'], content:`Prepare crisis communication for {{organization}} facing {{scenario}}. Confirmed facts: {{confirmed}}. Unknown facts: {{unknown}}. Spokesperson: {{role}}. Audiences: {{audiences}}. Provide what each audience needs in the first 2 and 24 hours, a statement under 100 words using only confirmed facts, holding responses to unanswerable questions, and an approval chain.` }
+  ];
+
+  async function importSuperLibrary() {
+    if (!confirm('سيتم إضافة 50 قالباً من مكتبة السوبر برومبت. القوالب الحالية لن تُحذف. متابعة؟')) return;
+    const now = Date.now();
+    let count = 0;
+    for (const s of SUPER_LIBRARY) {
+      await dbPut({
+        id: s.id,
+        title: s.title,
+        category: s.category,
+        model: '',
+        tags: s.tags,
+        score: 0,
+        pinned: false,
+        updatedAt: now,
+        versions: [{ version: 1, content: s.content, notes: 'مستورد من مكتبة السوبر برومبت', createdAt: now }]
+      });
+      count++;
+    }
+    await refreshData();
+    showToast('تم استيراد ' + count + ' قالباً من المكتبة');
+  }
+
   /* ========== الثيمات ========== */
   const THEMES = [
     { id: 'spotlight', name: '01 Spotlight', desc: 'داكن + برتقالي وشريط إجراءات', colors: ['#0c0d10', '#f59e0b', '#f8fafc'] },
@@ -814,9 +692,7 @@
   function renderThemeGrids() {
     const html = THEMES.map(t => `
       <div class="theme-card ${document.body.dataset.theme === t.id ? 'active' : ''}" onclick="applyTheme('${t.id}'); closeModal('themeModal')">
-        <div class="theme-swatch">
-          ${t.colors.map(c => `<span style="background:${c}"></span>`).join('')}
-        </div>
+        <div class="theme-swatch">${t.colors.map(c => `<span style="background:${c}"></span>`).join('')}</div>
         <div class="theme-name">${t.name}</div>
         <div class="theme-desc">${t.desc}</div>
       </div>
@@ -827,10 +703,7 @@
     if (g2) g2.innerHTML = html;
   }
 
-  function openThemeModal() {
-    renderThemeGrids();
-    document.getElementById('themeModal').classList.add('open');
-  }
+  function openThemeModal() { renderThemeGrids(); document.getElementById('themeModal').classList.add('open'); }
 
   /* ========== IndexedDB ========== */
   function openDB() {
@@ -889,9 +762,7 @@
   function escapeHtml(str) {
     return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-  function escAttr(str) {
-    return escapeHtml(str).replace(/'/g, '&#39;');
-  }
+  function escAttr(str) { return escapeHtml(str).replace(/'/g, '&#39;'); }
 
   function extractVariables(text) {
     const matches = [...String(text).matchAll(/\{\{\s*([^}]+?)\s*\}\}/g)].map(m => m[1].trim());
@@ -939,7 +810,6 @@
     return out.join('');
   }
 
-  /* ========== بيانات البداية ========== */
   function getDefaultSeeds() {
     const now = Date.now();
     return [
@@ -967,7 +837,6 @@
     showToast('تمت إضافة نماذج البداية');
   }
 
-  /* ========== التنقل ========== */
   function switchView(view) {
     document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
     document.getElementById(`view-${view}`).classList.add('active');
@@ -995,7 +864,6 @@
     return vers[vers.length - 1] || { version: 1, content: '', notes: '', createdAt: item.updatedAt };
   }
 
-  /* ========== عرض الخزنة ========== */
   function renderVault() {
     const q = document.getElementById('searchInput').value.trim().toLowerCase();
     const sortBy = document.getElementById('sortSelect').value;
@@ -1071,7 +939,6 @@
     }).join('');
   }
 
-  /* ========== المحرر ========== */
   function openEditorModal(id = null) {
     document.getElementById('secretAlert').classList.remove('show');
     if (id) {
@@ -1157,7 +1024,6 @@
     copyText(getLatestVersion(item).content, 'تم نسخ القالب');
   }
 
-  /* ========== Zen Cockpit ========== */
   function openZenModal(id) {
     const item = allPrompts.find(p => p.id === id);
     if (!item) return;
@@ -1171,7 +1037,6 @@
     document.getElementById('zenModal').classList.add('open');
   }
 
-  /* ========== سجل الإصدارات + خط زمني ========== */
   function openHistoryModal(id) {
     const item = allPrompts.find(p => p.id === id);
     if (!item) return;
@@ -1227,7 +1092,6 @@
     document.getElementById('historyDiffArea').style.display = 'block';
   }
 
-  /* ========== ساحة المقارنة A/B ========== */
   function openCompareModal() {
     if (allPrompts.length < 2) { showToast('أضف قالبين على الأقل للمقارنة', true); return; }
     const opts = allPrompts.map(p => `<option value="${escAttr(p.id)}">${escapeHtml(p.title)}</option>`).join('');
@@ -1270,7 +1134,6 @@
     document.getElementById('abDiffBox').innerHTML = computeLineDiff(la.content, lb.content);
   }
 
-  /* ========== مختبر المتغيرات ========== */
   function populateLabSelect() {
     const sel = document.getElementById('labPromptSelect');
     if (!sel) return;
@@ -1332,7 +1195,6 @@
     document.getElementById('labOutput').value = out;
   }
 
-  /* ========== التصدير والاستيراد AES-GCM ========== */
   async function deriveKey(password, salt) {
     const enc = new TextEncoder();
     const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
@@ -1341,9 +1203,7 @@
       keyMaterial, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
     );
   }
-  function bytesToB64(bytes) {
-    let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin);
-  }
+  function bytesToB64(bytes) { let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); }
   function b64ToBytes(b64) {
     const bin = atob(b64); const arr = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
@@ -1383,7 +1243,8 @@
     if (!file) return;
     const password = document.getElementById('backupPassword').value;
     try {
-      const text = await file.text();
+      let text = await file.text();
+      text = text.replace(/^\uFEFF/, '');
       let parsed = JSON.parse(text);
       if (parsed.encrypted) {
         if (!password) { showToast('أدخل كلمة المرور لفك التشفير', true); event.target.value = ''; return; }
@@ -1421,10 +1282,47 @@
       }
       await refreshData();
       showToast(`تم استيراد ${imported} قالب بنجاح`);
-    } catch {
-      showToast('فشل الاستيراد: تحقق من الملف أو كلمة المرور', true);
+    } catch (e) {
+      showToast('فشل الاستيراد: ' + (e && e.message ? e.message : 'تحقق من الملف'), true);
     }
     event.target.value = '';
+  }
+
+  async function importPastedJson() {
+    const text = document.getElementById('pasteJsonArea').value.trim();
+    if (!text) { showToast('الصق محتوى JSON أولاً', true); return; }
+    let parsed;
+    try { parsed = JSON.parse(text); }
+    catch (e) { showToast('JSON غير صالح: ' + e.message, true); return; }
+    const items = Array.isArray(parsed) ? parsed : parsed.items;
+    if (!Array.isArray(items)) { showToast('صيغة غير مدعومة', true); return; }
+
+    let imported = 0;
+    for (const item of items) {
+      if (!item || typeof item.id !== 'string' || !item.title) continue;
+      const rawVersions = Array.isArray(item.versions) ? item.versions : [];
+      const versions = rawVersions.filter(v => v && typeof v.content === 'string').map((v, i) => ({
+        version: Number.isFinite(v.version) ? v.version : i + 1,
+        content: v.content,
+        notes: typeof v.notes === 'string' ? v.notes : '',
+        createdAt: Number.isFinite(v.createdAt) ? v.createdAt : Date.now()
+      }));
+      if (!versions.length) continue;
+      await dbPut({
+        id: item.id, title: item.title,
+        category: typeof item.category === 'string' ? item.category : 'عمل',
+        model: typeof item.model === 'string' ? item.model : '',
+        tags: Array.isArray(item.tags) ? item.tags.filter(t => typeof t === 'string') : [],
+        score: Number.isFinite(item.score) ? item.score : 0,
+        pinned: Boolean(item.pinned),
+        updatedAt: Number.isFinite(item.updatedAt) ? item.updatedAt : Date.now(),
+        versions
+      });
+      imported++;
+    }
+    await refreshData();
+    document.getElementById('pasteJsonArea').value = '';
+    showToast('تم استيراد ' + imported + ' قالب');
   }
 
   async function clearAllData() {
@@ -1434,7 +1332,6 @@
     showToast('تم مسح البيانات');
   }
 
-  /* ========== التشغيل ========== */
   (async function init() {
     let savedTheme = 'spotlight';
     try { savedTheme = localStorage.getItem('pl_theme') || 'spotlight'; } catch {}
