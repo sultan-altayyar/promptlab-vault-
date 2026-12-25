@@ -397,7 +397,7 @@
         <label>الناتج الجاهز للنسخ</label>
         <textarea id="labOutput" readonly style="min-height: 150px;"></textarea>
       </div>
-      <button class="btn-success btn-block" onclick="copyText(document.getElementById('labOutput').value, 'تم نسخ النص النهائي')">نسخ الناتج النهائي</button>
+      <button class="btn-success btn-block" onclick="copyText(document.getElementById('labOutput').value, 'تم نسخ الناتج النهائي')">نسخ الناتج النهائي</button>
     </div>
   </section>
 
@@ -412,6 +412,24 @@
       <h3>📚 مكتبة السوبر برومبت — 50 قالباً</h3>
       <p>زر واحد يضيف 50 قالباً جاهزاً إلى الخزنة (مع متغيرات {{...}} قابلة للتعبئة).</p>
       <button class="btn-primary btn-block" onclick="importSuperLibrary()">استيراد مكتبة السوبر برومبت (50 قالب)</button>
+    </div>
+
+    <div class="setting-card">
+      <h3>🌐 Godle's API — 185 دوراً و 1,741 قالباً</h3>
+      <p>جلب الأدوار المهنية والقوالب الجاهزة مباشرة من Godle's Free Prompt API (بدون مفتاح API، بدون تسجيل، وبدون مشاكل CORS).</p>
+      <button class="btn-primary btn-block" onclick="importFromGodle()">جلب الأدوار والقوالب من Godle's</button>
+    </div>
+
+    <div class="setting-card">
+      <h3>🎭 KudoAI AI Personas — 1,500+ شخصية</h3>
+      <p>جلب شخصيات AI الجاهزة من ملف JSON واحد على CDN.</p>
+      <button class="btn-primary btn-block" onclick="importFromKudoAI()">جلب الشخصيات من KudoAI</button>
+    </div>
+
+    <div class="setting-card">
+      <h3>🌐 استيراد من prompts.chat</h3>
+      <p>جلب أحدث البرومبتات من موقع prompts.chat مباشرة (احتياطي).</p>
+      <button class="btn-primary btn-block" onclick="importFromPromptsChat()">جلب 50 برومبتاً من prompts.chat</button>
     </div>
 
     <div class="setting-card">
@@ -664,6 +682,157 @@
     }
     await refreshData();
     showToast('تم استيراد ' + count + ' قالباً من المكتبة');
+  }
+
+  /* ========== استيراد من Godle's API ========== */
+  async function importFromGodle() {
+    if (!confirm('سيتم جلب الأدوار المهنية والقوالب من Godle\'s API (185 دوراً). القوالب الحالية لن تُحذف. متابعة؟')) return;
+    showToast('جارٍ جلب البيانات من Godle\'s API...');
+    try {
+      // جلب فهرس الأدوار أولاً
+      const rolesRes = await fetch('https://godle.app/api/v3/roles.json');
+      if (!rolesRes.ok) throw new Error('HTTP ' + rolesRes.status);
+      const rolesData = await rolesRes.json();
+      const roles = rolesData.roles || rolesData;
+
+      const now = Date.now();
+      let imported = 0;
+
+      // جلب كل الأدوار بالتوازي (كل دور يحمل قوالبه)
+      const rolePromises = roles.map(async (role) => {
+        try {
+          const roleRes = await fetch(`https://godle.app/api/v3/roles/${role.slug}.json`);
+          if (!roleRes.ok) return null;
+          const roleFull = await roleRes.json();
+          return roleFull;
+        } catch { return null; }
+      });
+
+      const roleDetails = await Promise.all(rolePromises);
+
+      for (const role of roleDetails) {
+        if (!role || !role.templates) continue;
+        for (const tpl of role.templates) {
+          if (!tpl.prompt) continue;
+          let content = tpl.prompt;
+          // تحويل المتغيرات من ${var} إلى {{var}}
+          content = content.replace(/\$\{\s*([^}:]+?)\s*(?::[^}]*)?\}/g, '{{$1}}');
+
+          const id = 'godle-' + (role.slug || 'role') + '-' + (tpl.id || imported);
+          const tags = ['Godle API', role.category || 'role', role.name || role.slug].filter(Boolean);
+
+          await dbPut({
+            id,
+            title: tpl.title || (role.name + ' - ' + (tpl.taskType || 'Template')),
+            category: mapGodleCategory(role.category),
+            model: '',
+            tags: [...new Set(tags)],
+            score: 0,
+            pinned: false,
+            updatedAt: now,
+            versions: [{ version: 1, content, notes: 'مستورد من Godle\'s API — ' + (role.name || ''), createdAt: now }]
+          });
+          imported++;
+        }
+      }
+
+      await refreshData();
+      showToast('تم استيراد ' + imported + ' قالباً من Godle\'s API');
+    } catch (e) {
+      showToast('فشل الجلب من Godle\'s: ' + (e && e.message ? e.message : 'تحقق من الاتصال'), true);
+    }
+  }
+
+  function mapGodleCategory(cat) {
+    if (!cat) return 'عمل';
+    const c = cat.toLowerCase();
+    if (c.includes('engineer') || c.includes('develop') || c.includes('tech') || c.includes('software')) return 'برمجة';
+    if (c.includes('design') || c.includes('creative') || c.includes('marketing') || c.includes('content')) return 'إبداعي';
+    if (c.includes('system') || c.includes('instruction')) return 'نظام';
+    return 'عمل';
+  }
+
+  /* ========== استيراد من KudoAI AI Personas ========== */
+  async function importFromKudoAI() {
+    if (!confirm('سيتم جلب 1,500+ شخصية AI من KudoAI. القوالب الحالية لن تُحذف. متابعة؟')) return;
+    showToast('جارٍ جلب الشخصيات من KudoAI...');
+    try {
+      const res = await fetch('https://cdn.jsdelivr.net/npm/@kudoai/ai-personas@1/dist/ai-personas.min.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const personas = await res.json();
+
+      const now = Date.now();
+      let imported = 0;
+
+      for (const [name, data] of Object.entries(personas)) {
+        if (!data || !data.prompt) continue;
+        let content = data.prompt;
+        // تحويل المتغيرات من ${var} إلى {{var}}
+        content = content.replace(/\$\{\s*([^}:]+?)\s*(?::[^}]*)?\}/g, '{{$1}}');
+
+        const id = 'kudoai-' + name.replace(/[^a-zA-Z0-9-_]/g, '-').toLowerCase();
+        const tags = ['KudoAI Personas', 'شخصية AI'].concat(data.category ? [data.category] : []);
+
+        await dbPut({
+          id,
+          title: name,
+          category: 'إبداعي',
+          model: '',
+          tags: [...new Set(tags)],
+          score: 0,
+          pinned: false,
+          updatedAt: now,
+          versions: [{ version: 1, content, notes: 'مستورد من KudoAI AI Personas', createdAt: now }]
+        });
+        imported++;
+      }
+
+      await refreshData();
+      showToast('تم استيراد ' + imported + ' شخصية من KudoAI');
+    } catch (e) {
+      showToast('فشل الجلب من KudoAI: ' + (e && e.message ? e.message : 'تحقق من الاتصال'), true);
+    }
+  }
+
+  /* ========== استيراد من prompts.chat (احتياطي) ========== */
+  async function importFromPromptsChat() {
+    if (!confirm('سيتم جلب 50 برومبتاً من prompts.chat. متابعة؟')) return;
+    showToast('جارٍ جلب البرومبتات من prompts.chat...');
+    try {
+      const res = await fetch('https://prompts.chat/api/mcp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'prompts/list', params: { limit: 50 } })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const prompts = data?.result?.prompts || data?.prompts || [];
+      if (!Array.isArray(prompts) || prompts.length === 0) {
+        showToast('لم يتم العثور على برومبتات', true);
+        return;
+      }
+      const now = Date.now();
+      let imported = 0;
+      for (const p of prompts) {
+        const title = (p.title || p.name || 'برومبت من prompts.chat').toString().trim();
+        let content = (p.content || p.description || '').toString().trim();
+        if (!content) continue;
+        content = content.replace(/\$\{\s*([^}:]+?)\s*(?::[^}]*)?\}/g, '{{$1}}');
+        const id = 'pc-' + (p.name || p.id || now + '-' + imported).toString().replace(/[^a-zA-Z0-9-_]/g, '-');
+        const tags = Array.isArray(p.tags) ? p.tags.filter(t => typeof t === 'string') : [];
+        tags.push('prompts.chat');
+        await dbPut({
+          id, title, category: 'عمل', model: '',
+          tags: [...new Set(tags)], score: 0, pinned: false, updatedAt: now,
+          versions: [{ version: 1, content, notes: 'مستورد من prompts.chat', createdAt: now }]
+        });
+        imported++;
+      }
+      await refreshData();
+      showToast('تم استيراد ' + imported + ' برومبتاً من prompts.chat');
+    } catch (e) {
+      showToast('فشل الجلب: ' + (e && e.message ? e.message : 'تحقق من الاتصال'), true);
+    }
   }
 
   /* ========== الثيمات ========== */
